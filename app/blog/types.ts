@@ -54,6 +54,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   datePublished: string;
+  dateEdited: string | null;
   description: string;
   coverImage: string | null;
   tags: string[];
@@ -144,6 +145,7 @@ export function mapDevToArticleToBlogPost(article: DevToArticle): BlogPost {
     slug: article.slug,
     title: article.title,
     datePublished: article.published_at,
+    dateEdited: article.edited_at,
     description: article.description,
     coverImage: article.cover_image,
     tags: normalizeTags(article),

@@ -174,10 +174,17 @@ export function preloadBlogPosts(): void {
   void getBlogPosts();
 }
 
-export async function getBlogPost(
+/**
+ * `dateEdited` is part of the cache key, so editing a post on DEV.to (cover
+ * image, body, title) yields a fresh entry as soon as the hourly post list
+ * sees the new `edited_at`, instead of serving the old copy for up to a week.
+ */
+async function getCachedBlogPost(
   slug: string,
+  dateEdited: string | null,
 ): Promise<BlogPostDetail | null> {
   "use cache";
+  void dateEdited;
   cacheTag(getBlogPostCacheTag(slug));
 
   const article = await fetchDevToArticleBySlug(slug);
@@ -190,4 +197,14 @@ export async function getBlogPost(
 
   cacheLife("days");
   return mapDevToArticleToBlogPostDetail(article);
+}
+
+export async function getBlogPost(
+  slug: string,
+): Promise<BlogPostDetail | null> {
+  const posts = await getBlogPosts();
+  const dateEdited =
+    posts.find((post) => post.slug === slug)?.dateEdited ?? null;
+
+  return getCachedBlogPost(slug, dateEdited);
 }
