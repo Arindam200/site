@@ -44,6 +44,10 @@ const nextConfig = {
         source: "/slides/oss-help",
         destination: "/slides/oss-help/index.html",
       },
+      {
+        source: "/slides/voice-agent-101",
+        destination: "/slides/voice-agent-101/index.html",
+      },
     ];
   },
 };

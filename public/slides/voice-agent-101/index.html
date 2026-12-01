@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Agent 101 · slides</title>
+<link rel="icon" href="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+<style>
+@font-face { font-family: Excalifont; src: url(/slides/voice-agent-101/assets/Excalifont-Regular.woff2) format("woff2"); }
+@font-face { font-family: ComicShanns; src: url(/slides/voice-agent-101/assets/ComicShanns-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Studio1 Sans"; font-weight: 500; src: url(/slides/voice-agent-101/assets/Studio1Sans-Medium.woff2) format("woff2"); }
+/* Studio1 paper: warm paper, ink, ONE print orange. Excalidraw hand: Excalifont + uneven hand-drawn borders. */
+:root { --paper: #f4efe7; --ink: #141414; --pencil: #57534f; --rule: #ddd4c6; --cc: #e2620d; --print: #f97316;
+  --deep: #c2410c; --plain: #6b6560; --marker: #fbd9bd; --tint: #fdf0e4; --card: #ffffff; --codebg: #ebe3d6;
+  --hand: "Excalifont", "Comic Sans MS", cursive; --body: "Nunito", system-ui, sans-serif;
+  --mono: "ComicShanns", "JetBrains Mono", Menlo, monospace; --sans: "Studio1 Sans", Inter, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #e2d9cb; overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; transform-origin: center; }
+.slide { position: absolute; inset: 0; background: var(--paper); color: var(--ink); font-family: var(--hand);
+  padding: 90px 130px; display: none; flex-direction: column; }
+.slide::after { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity: .16; mix-blend-mode: multiply; pointer-events: none; }
+.slide.active { display: flex; }
+h1 { font-size: 84px; font-weight: 400; margin: 0 0 34px; line-height: 1.05; }
+h1.big { font-size: 112px; }
+.sub { font-size: 46px; margin: 0 0 30px; }
+.meta { font-size: 32px; color: var(--pencil); }
+.lede { font-size: 38px; color: var(--pencil); margin: -14px 0 34px; }
+.foot { font-size: 34px; color: var(--pencil); margin-top: auto; margin-bottom: 0; }
+.kick { font-size: 34px; color: var(--pencil); margin: 0 0 18px; }
+.cc { color: var(--cc); }
+.off { color: var(--plain) !important; }
+.ar { width: .5em; height: .36em; margin: 0 .08em; vertical-align: .18em; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+mark { background: var(--marker); color: inherit; padding: 0 .15em; }
+b { font-weight: 400; color: var(--ink); text-decoration: underline; text-decoration-color: var(--print); text-decoration-thickness: 4px; text-underline-offset: 7px; }
+code { font-family: var(--mono); font-size: .8em; background: var(--codebg); padding: 0 .25em; border-radius: 4px; }
+.ic { width: 48px; height: 48px; vertical-align: -9px; margin-right: 14px; mix-blend-mode: multiply; }
+
+/* index bar + footer lockup (Studio1 paper chrome) */
+.idx { display: flex; align-items: center; gap: 18px; font-family: var(--sans); font-weight: 500; font-size: 26px;
+  letter-spacing: .02em; color: var(--pencil); margin: -30px 0 26px; }
+.idx .no { color: var(--deep); }
+.idx .no::after { content: "\2014"; color: var(--pencil); margin-left: 14px; }
+.idx::after { content: ""; flex: 1; height: 2px; background: var(--rule); }
+.sfoot { position: absolute; left: 130px; bottom: 34px; display: flex; align-items: center; gap: 12px;
+  font-family: var(--sans); font-weight: 500; font-size: 22px; color: rgba(20,20,20,.6); }
+.sfoot img { width: 28px; height: 28px; }
+
+/* the Studio1 selection frame */
+.sel { position: relative; display: inline-block; border: 3px solid var(--print); padding: 0 .14em; line-height: 1.12; margin-left: .06em; }
+.sel > i { position: absolute; width: 18px; height: 18px; border: 3px solid var(--print); background: var(--paper); }
+.sel > i:nth-of-type(1) { left: -11px; top: -11px; } .sel > i:nth-of-type(2) { right: -11px; top: -11px; }
+.sel > i:nth-of-type(3) { left: -11px; bottom: -11px; } .sel > i:nth-of-type(4) { right: -11px; bottom: -11px; }
+.sel .tag { position: absolute; right: -3px; bottom: -52px; font: 500 24px/1 var(--sans); color: #fff; background: var(--print);
+  padding: 9px 12px; white-space: nowrap; letter-spacing: .01em; }
+.sel .cur { position: absolute; right: -58px; bottom: -40px; width: 52px; height: 52px; fill: var(--ink); }
+
+/* title + promise */
+.title { justify-content: center; }
+.title-wrap { margin: auto 0; }
+.brand { display: flex; align-items: center; margin-bottom: 56px; }
+.brand img { height: 66px; width: auto; }
+.title .meta code { font-size: 30px; }
+.promise { margin: auto 0; }
+.title h1.big:has(.sel) { margin-bottom: 86px; }
+.promise h1.big { margin-bottom: 60px; }
+
+/* hand-drawn boxes */
+.card, .stat, .verdict, pre, .step, .tip, .app, .guess {
+  border: 3px solid var(--ink); border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; background: var(--card); }
+.flow { display: flex; align-items: stretch; gap: 14px; margin: 10px 0 44px; }
+.flow .step { flex: 1; padding: 34px 40px; }
+.flow.four .step { padding: 30px 28px; }
+.flow.mid { margin: auto 0 50px; }
+.flow.mid + .verdict { margin-bottom: auto; }
+.flow.four h3 { font-size: 42px; white-space: nowrap; }
+.step .num { display: inline-block; font-size: 36px; color: var(--paper); background: var(--ink); border-radius: 50%; width: 54px; height: 54px; line-height: 54px; text-align: center; }
+.step h3 { font-size: 50px; font-weight: 400; margin: 14px 0 8px; }
+.step p { font-size: 32px; color: var(--pencil); margin: 0; line-height: 1.3; }
+.step.hl, .card.hl, .stat.hl, .guess.hl { background: var(--marker); }
+.arw { width: 60px; flex: none; color: var(--pencil); align-self: center; }
+.checks { font-size: 42px; line-height: 1.3; padding-left: 0; list-style: none; margin: 10px 0 0; }
+.checks li { padding-left: 64px; position: relative; margin-bottom: 26px; }
+.checks li::before { content: "\2713"; position: absolute; left: 6px; top: -2px; color: var(--ink); font-family: system-ui; font-size: 44px; }
+.checks li.warn::before { content: "!"; color: var(--cc); font-family: var(--hand); font-size: 54px; left: 16px; top: -10px; }
+.checks.plain li::before { content: "\00b7"; color: var(--cc); font-size: 70px; top: -24px; }
+.checks.small { font-size: 34px; margin-top: 6px; }
+.checks.small li { padding-left: 52px; margin-bottom: 16px; }
+.checks.small li::before { font-size: 36px; }
+.checks.small li.warn::before { font-size: 44px; left: 12px; top: -8px; }
+.cards { display: grid; gap: 34px; margin-top: 10px; }
+.cards.c2 { grid-template-columns: 1fr 1fr; gap: 40px 50px; }
+.cards.c3 { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.card { padding: 36px 44px; font-size: 34px; line-height: 1.3; }
+.card h3 { font-size: 46px; font-weight: 400; margin: 0 0 12px; }
+.card p { margin: 0; color: var(--pencil); }
+.card .k { color: var(--cc); font-size: 38px; margin-bottom: 14px; }
+.card .path { font-family: var(--mono); font-size: 24px; color: var(--deep); margin-top: 14px; }
+.card .n { display: inline-block; font-size: 30px; color: #fff; background: var(--cc); border-radius: 50%; width: 52px; height: 52px; line-height: 52px; text-align: center; margin-bottom: 18px; }
+.map .card { padding: 34px 40px; }
+.map h3 { font-size: 48px; margin: 0; }
+.cols { display: grid; gap: 50px; margin: 10px 0 40px; }
+.cols.two { grid-template-columns: 1fr 1fr; }
+pre { font-family: var(--mono); font-size: 34px; line-height: 1.55; padding: 34px 48px; margin: 0 0 36px; white-space: pre; align-self: flex-start; }
+pre.sm { font-size: 30px; padding: 30px 44px; }
+pre .cm { color: var(--plain); }
+pre .ln { color: var(--cc); margin-right: 26px; }
+pre.mini { font-size: 26px; padding: 16px 22px; margin: 14px 0 0; border-width: 2px; background: var(--tint); }
+.verdict { padding: 40px 54px; font-size: 44px; line-height: 1.35; background: var(--tint); margin: 10px 0 40px; }
+.verdict p { margin: 0; }
+.verdict.small { font-size: 34px; padding: 28px 44px; }
+.verdict i { font-style: normal; color: var(--pencil); }
+.tip { margin-top: auto; align-self: flex-start; display: flex; align-items: center; gap: 24px; padding: 16px 20px 16px 40px; background: var(--tint); }
+.tip span { font-size: 36px; }
+.tip pre { margin: 0; border: none; background: transparent; padding: 8px 18px; font-size: 30px; }
+
+/* figures */
+.figslide { padding: 34px 60px; align-items: center; justify-content: center; }
+.figstack { position: relative; width: 1800px; height: 1012px; }
+.figstack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.figstack img.r { transform: none; transition: opacity .25s ease; }
+
+/* about */
+.about { display: flex; gap: 90px; align-items: center; margin: auto 0; }
+.about .av { width: 380px; height: 380px; border-radius: 50%; object-fit: cover; border: 4px solid var(--ink); box-shadow: 10px 12px 0 var(--marker); flex: none; }
+.about .checks { font-size: 40px; }
+
+/* hook: app cards */
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin: auto 0; }
+.app { padding: 56px 30px 44px; text-align: center; }
+.app .big { width: 140px; height: 140px; }
+.app h3 { font-size: 52px; font-weight: 400; margin: 30px 0 0; }
+
+/* chat bubbles */
+.bubble { font-size: 34px; line-height: 1.3; padding: 18px 28px; border: 2.5px solid var(--ink); margin: 18px 0; max-width: 88%;
+  border-radius: 28px 10px 26px 12px / 12px 26px 10px 28px; color: var(--ink); }
+.bubble.you { margin-left: auto; background: var(--tint); }
+.bubble.bot { background: #fff; }
+.cols .card .k { margin-bottom: 4px; }
+
+/* game */
+.bigq { font-size: 104px; margin: 0 0 50px; }
+.round { display: flex; flex-direction: column; gap: 24px; }
+.round .bigq { font-size: 92px; margin: 0; line-height: 1.1; }
+.guesses .who { align-self: center; font-size: 32px; color: var(--pencil); margin-right: 6px; }
+.blank { color: var(--cc); letter-spacing: .05em; }
+.guesses { display: flex; gap: 30px; }
+.guess { padding: 18px 40px 22px; font-size: 56px; }
+.guess.hl { border-color: var(--cc); }
+.guess small { font-size: 36px; color: var(--pencil); margin-left: 18px; }
+
+/* phone keyboard */
+.split { display: flex; gap: 90px; align-items: center; }
+.split > .checks { flex: 1; }
+.phone { width: 470px; height: 640px; flex: none; border: 4px solid var(--ink); background: #fff; padding: 64px 28px 34px;
+  border-radius: 64px 52px 66px 54px / 54px 66px 52px 64px; display: flex; flex-direction: column; gap: 26px;
+  transform: rotate(-2deg); box-shadow: 12px 14px 0 rgba(20,20,20,.08); }
+.phone .field { border: 2.5px solid var(--ink); border-radius: 20px 8px 18px 10px / 10px 18px 8px 20px; padding: 16px 24px; font-size: 46px; }
+.caret { display: inline-block; width: 4px; height: 46px; background: var(--cc); vertical-align: -6px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.phone .sugg { display: flex; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
+.sugg span { flex: 1; text-align: center; font-size: 32px; padding: 14px 0; color: var(--pencil); }
+.sugg span + span { border-left: 2px solid var(--rule); }
+.sugg span.top { color: var(--cc); }
+.phone .keys { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; margin-top: auto; }
+.keys i { height: 56px; border: 2px solid #cfc6b8; border-radius: 9px 4px 8px 5px; }
+
+/* tokens */
+.tokline { margin-bottom: 34px; }
+.tokline p { font-size: 34px; color: var(--pencil); margin: 0 0 12px; }
+.tokrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.tok { display: flex; flex-direction: column; align-items: center; }
+.tok span { font-family: var(--mono); font-size: 40px; line-height: 1.2; padding: 8px 18px; border: 2.5px solid var(--ink); white-space: pre;
+  border-radius: 14px 6px 12px 8px / 8px 12px 6px 14px; background: #fff; }
+.tok:nth-child(4n+1) span { background: var(--tint); } .tok:nth-child(4n+2) span { background: var(--marker); }
+.tok:nth-child(4n+3) span { background: #fff; } .tok:nth-child(4n) span { background: #f9d2ad; }
+.tok span i { font-style: normal; color: var(--cc); }
+.tok em { font-style: normal; font-family: var(--mono); font-size: 22px; color: var(--pencil); margin-top: 6px; }
+
+/* code + numbered steps side by side */
+.split.code { align-items: flex-start; gap: 60px; }
+.split.code pre { margin: 0; }
+.steps { list-style: none; padding: 0; margin: 0; font-size: 34px; line-height: 1; }
+.steps li { display: flex; align-items: center; gap: 18px; height: 52.7px; padding: 0 16px; border-radius: 10px; }
+.steps li:first-child { margin-top: 87px; }
+.steps li.hl { background: var(--marker); }
+.steps .n { flex: none; font-size: 24px; color: #fff; background: var(--cc); border-radius: 50%; width: 38px; height: 38px; line-height: 38px; text-align: center; }
+
+/* pop quiz */
+h1.q { font-size: 72px; line-height: 1.12; }
+.quiz { position: relative; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 46px; }
+.opt { display: flex; align-items: center; gap: 28px; min-height: 150px; padding: 30px 40px; font-size: 46px; line-height: 1.2;
+  border: 3px solid var(--ink); border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; background: var(--card); }
+.opt .L { flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--ink); color: var(--paper);
+  font-size: 40px; line-height: 70px; text-align: center; }
+.opts.ans { position: absolute; inset: 0; pointer-events: none; }
+.opts.ans.r, .opts.ans.r.on, body.all .opts.ans.r { transform: none; }
+.ans .dim { background: rgba(244, 239, 231, .66); border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; }
+.ans .ok { position: relative; border: 6px solid var(--print); background: rgba(249, 115, 22, .13);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; }
+.ans .stamp { position: absolute; right: -14px; top: -30px; transform: rotate(5deg);
+  font-size: 34px; color: #fff; background: var(--print); padding: 4px 22px 8px; border: 3px solid var(--ink);
+  border-radius: 30px 12px 30px 12px / 12px 30px 12px 30px; box-shadow: 4px 5px 0 var(--ink); }
+.score h3 { font-size: 96px; margin-bottom: 18px; }
+.score p { font-size: 40px; }
+
+/* code walkthrough */
+pre .mk { display: inline-block; width: 34px; height: 34px; line-height: 34px; border-radius: 50%; background: var(--cc); color: #fff;
+  font: 22px/34px var(--hand); text-align: center; margin-left: 14px; vertical-align: 3px; }
+.split.walk { align-items: center; gap: 56px; }
+.split.walk pre { margin: 0; flex: none; font-size: 28px; padding: 28px 40px; }
+.split.walk pre.long { font-size: 25px; line-height: 1.42; padding: 24px 36px; }
+pre.mid { font-size: 27px; line-height: 1.42; padding: 24px 38px; }
+.expl { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 26px; flex: 1; }
+.expl li { display: flex; gap: 20px; align-items: flex-start; font-size: 34px; line-height: 1.25; }
+.expl li > .n, .tight .n { flex: none; display: inline-block; width: 46px; height: 46px; line-height: 46px; border-radius: 50%;
+  background: var(--cc); color: #fff; font-size: 28px; text-align: center; }
+.expl li code { font-size: .78em; }
+.cards.tight .card { padding: 26px 34px; }
+.cards.tight h3 { font-size: 40px; display: flex; align-items: center; gap: 14px; }
+/* key guides */
+.guide { display: flex; gap: 60px; align-items: center; }
+.guide ol { list-style: none; counter-reset: g; padding: 0; margin: 0; flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.guide li { counter-increment: g; position: relative; padding-left: 80px; font-size: 40px; line-height: 1.2; }
+.guide li::before { content: counter(g); position: absolute; left: 0; top: -4px; width: 56px; height: 56px; line-height: 56px;
+  border-radius: 50%; background: var(--ink); color: var(--paper); text-align: center; font-size: 32px; }
+.guide li small { display: block; font-size: 29px; color: var(--pencil); margin-top: 6px; }
+.guide li code { font-size: .74em; }
+.mockwrap { flex: none; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.mockwrap > p { font-size: 24px; color: var(--pencil); margin: 0; }
+.mock { width: 640px; background: #fff; border: 3px solid var(--ink); overflow: hidden;
+  border-radius: 22px 8px 20px 10px / 10px 20px 8px 22px; box-shadow: 10px 12px 0 rgba(20,20,20,.08); transform: rotate(1deg); }
+.mock .bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 2.5px solid var(--ink); background: var(--tint); }
+.mock .bar i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); }
+.mock .bar span { margin-left: 12px; flex: 1; font: 21px var(--mono); background: #fff; border: 2px solid var(--rule); border-radius: 18px; padding: 4px 16px; }
+.mock .inner { padding: 30px 34px 36px; display: flex; flex-direction: column; gap: 24px; }
+.mock h4 { font-size: 42px; font-weight: 400; margin: 0; }
+.mock .btn { align-self: flex-start; font-size: 32px; padding: 10px 28px 12px; border: 3px solid var(--ink); background: var(--marker);
+  border-radius: 30px 12px 30px 12px / 12px 30px 12px 30px; box-shadow: 4px 5px 0 var(--ink); }
+.mock .row { display: flex; align-items: center; gap: 14px; font-size: 28px; border: 2px dashed #cfc6b8; padding: 14px 18px; border-radius: 12px; }
+.mock .row .ic { width: 34px; height: 34px; margin: 0; vertical-align: 0; }
+.mock .row .dots { flex: 1; font-family: var(--mono); color: var(--pencil); letter-spacing: 2px; }
+.mock .row .copy { font-size: 24px; border: 2px solid var(--ink); padding: 2px 14px; border-radius: 8px; }
+.cli { flex: none; width: 700px; }
+.cli .k { color: var(--cc); font-size: 34px; margin: 0 0 14px; }
+.cli pre { font-size: 24px; padding: 24px 30px; margin: 0; }
+/* swap one block */
+.swap { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: stretch; }
+.swap .side { display: flex; flex-direction: column; gap: 14px; }
+.swap .lab { font-size: 38px; margin: 0; font-family: var(--mono); }
+.swap .lab small { display: block; font-family: var(--hand); font-size: 28px; color: var(--pencil); margin-top: 4px; }
+.swap pre { font-size: 28px; padding: 26px 34px; margin: 0; align-self: stretch; flex: 1; }
+.swap .side.new pre { border-color: var(--print); border-width: 4px; }
+
+/* Nebius Builder Program */
+h1.nbh1 { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+h1.nbh1 img { height: 64px; width: auto; }
+.split.nb { gap: 56px; align-items: center; }
+.credits { flex: 1; gap: 26px 32px !important; }
+.credits .card { padding: 20px 30px 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 24px; align-items: baseline; }
+.credits .amt { grid-row: 1 / span 2; text-decoration: none; font-size: 66px; line-height: 1; color: var(--deep); }
+.credits h3 { font-size: 38px; margin: 0 0 4px; }
+.credits p { font-size: 28px; }
+.split.nb .qr img { width: 270px; height: 270px; }
+.split.nb .qr p { font-family: var(--mono); font-size: 24px; }
+.partners { display: flex; flex-direction: column; gap: 12px; }
+.partners p { font-size: 28px; color: var(--pencil); margin: 0; }
+.partners img { display: block; width: 1080px; height: auto; mix-blend-mode: multiply; }
+
+/* playlist screenshot + QR */
+.split.playlist { gap: 60px; align-items: center; }
+.shot { margin: 0; flex: 1; background: #fff; padding: 14px; border: 3px solid var(--ink);
+  border-radius: 24px 8px 22px 10px / 10px 22px 8px 24px; box-shadow: 10px 12px 0 rgba(20,20,20,.08); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 10px 4px 9px 5px; }
+.split.playlist .qr img { width: 320px; height: 320px; }
+
+/* resources */
+.split.res { gap: 60px; align-items: center; margin: auto 0; }
+.split.res .checks { font-size: 34px; }
+.qrs { display: flex; gap: 40px; }
+.qr { text-align: center; }
+.qr img { width: 290px; height: 290px; background: #fff; padding: 14px; border: 3px solid var(--ink);
+  border-radius: 22px 8px 20px 10px / 10px 20px 8px 22px; }
+.qr p { font-size: 32px; margin: 12px 0 0; }
+
+.r { opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .35s ease; }
+.r.on, body.all .r { opacity: 1; transform: none; }
+.notes { display: none; }
+body.shownotes .slide.active .notes { display: block; position: absolute; left: 40px; right: 40px; bottom: 30px; z-index: 5;
+  background: rgba(20, 20, 20, .92); color: #fff; font: 26px/1.4 var(--body); padding: 22px 30px; border-radius: 12px; }
+.chrome { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; }
+.bar { height: 4px; background: var(--print); width: 0; transition: width .3s; }
+.count { position: fixed; right: 16px; bottom: 10px; font: 13px/1 system-ui; color: #888; }
+body.clean .chrome, body.clean .count { display: none; }
+@media (prefers-reduced-motion: reduce) { .r { transition: none; } .caret { animation: none; } }
+
+/* even vertical rhythm: content centred between header and footnote */
+.body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 46px; padding-bottom: 20px; }
+.body > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+.body pre, .body .tip { align-self: flex-start; }
+.body ~ .foot { margin-top: 16px; }
+.checks li:last-child { margin-bottom: 0; }
+.body .lede { margin: 0; }
+
+/* Studio1 icon tiles (Phosphor Regular) */
+.tile { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 84px; height: 84px; color: var(--ink);
+  border: 2.5px solid var(--ink); background: var(--tint); border-radius: 22px 8px 20px 10px / 10px 20px 8px 22px; margin-bottom: 24px; }
+.tile svg { width: 50px; height: 50px; }
+.tile.xl { width: 124px; height: 124px; margin-bottom: 30px; }
+.tile.xl svg { width: 76px; height: 76px; }
+.card.hl .tile { background: #fff; }
+.cards.c2 .card:has(> .tile) { display: grid; grid-template-columns: auto 1fr; column-gap: 34px; align-content: start; }
+.cards.c2 .card > .tile { grid-row: 1 / span 4; margin: 4px 0 0; }
+span.ic { display: inline-block; }
+span.ic svg { width: 100%; height: 100%; display: block; }
+
+/* meme breaks: the template in a taped polaroid, labels as hand-drawn stickers */
+.memeslide { padding: 70px 110px 80px; justify-content: center; }
+.memewrap { display: flex; align-items: center; justify-content: center; gap: 100px; margin: auto 0; }
+.memeside { flex: 0 1 840px; }
+.memeside .kick { font-size: 36px; color: var(--deep); margin: 0 0 20px; }
+.memeside h2 { font-size: 84px; font-weight: 400; line-height: 1.08; margin: 0 0 34px; }
+.memeside p { font-size: 42px; color: var(--pencil); margin: 0; line-height: 1.3; }
+.meme { position: relative; margin: 0; flex: none; background: #fff; padding: 18px; border: 3px solid var(--ink);
+  border-radius: 24px 8px 22px 10px / 10px 22px 8px 24px; transform: rotate(var(--tilt)); box-shadow: 12px 14px 0 rgba(20,20,20,.1); }
+.meme::before, .meme::after { content: ""; position: absolute; top: -22px; width: 150px; height: 44px; z-index: 2;
+  background: rgba(249,115,22,.3); border: 1.5px solid rgba(194,65,12,.25); }
+.meme::before { left: 46px; transform: rotate(-6deg); }
+.meme::after { right: 46px; transform: rotate(5deg); }
+.mimg { position: relative; overflow: hidden; border-radius: 10px 4px 9px 5px; }
+.mimg img { width: 100%; height: 100%; display: block; }
+.mtag { position: absolute; left: -3px; bottom: -50px; font: 500 24px/1 var(--sans); color: #fff; background: var(--print); padding: 9px 12px; }
+.ml { position: absolute; transform: translate(-50%, -50%) rotate(var(--rot)); text-align: center; line-height: 1.15; color: var(--ink); }
+.ml.chip { background: #fff; border: 3px solid var(--ink); padding: 8px 20px 10px; white-space: nowrap;
+  border-radius: 22px 8px 20px 10px / 10px 20px 8px 22px; box-shadow: 4px 5px 0 rgba(20,20,20,.3); }
+.ml.r, .ml.r.on, body.all .ml.r { transform: translate(-50%, -50%) rotate(var(--rot)); }
+.demo { display: flex; align-items: center; gap: 70px; margin: auto 0; }
+.demo .title-wrap { flex: 1; margin: 0; }
+
+/* closing channel card */
+.thanks { padding: 40px 130px 60px; justify-content: center; }
+.thanks h1 { font-size: 140px; margin: 0 0 22px; }
+.thanks .sub { font-size: 50px; margin: 0 0 40px; color: var(--pencil); }
+.yt { position: relative; border: 3px solid var(--ink); border-radius: 28px 10px 26px 12px / 12px 26px 10px 28px;
+  background: #fff; padding: 18px 18px 30px; transform: rotate(-.5deg); box-shadow: 8px 10px 0 rgba(20,20,20,.08); }
+.yt .banner { display: block; width: 100%; height: auto; border: 2.5px solid var(--ink); border-radius: 16px 6px 14px 8px / 8px 14px 6px 16px; }
+.yt .row { display: flex; align-items: flex-start; gap: 40px; padding: 0 44px; }
+.yt .avatar { width: 240px; height: 240px; flex: none; border-radius: 50%; object-fit: cover;
+  margin-top: -110px; position: relative; border: 9px solid #fff; box-shadow: 0 0 0 3px var(--ink); }
+.yt .who { flex: 1; padding-top: 20px; }
+.yt .name { font-size: 62px; line-height: 1.1; }
+.yt .handle { display: flex; align-items: center; gap: 14px; font-size: 42px; margin-top: 6px; }
+.yt .handle img { width: 58px; height: 58px; }
+.yt .url { font-size: 30px; color: var(--pencil); margin-top: 4px; }
+.sub-btn { font-size: 52px; color: #fff; background: #e62117; padding: 22px 60px 26px; margin-top: 40px; border: 3px solid var(--ink);
+  border-radius: 60px 22px 60px 22px / 22px 60px 22px 60px; transform: rotate(-2deg); box-shadow: 6px 7px 0 var(--ink); }
+.nudge { position: absolute; right: 250px; bottom: -96px; display: flex; align-items: flex-end; gap: 4px; color: var(--pencil); }
+.nudge svg { width: 100px; height: 155px; fill: none; stroke: var(--pencil); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.nudge span { font-size: 36px; transform: rotate(-3deg); }
+</style></head>
+<body>
+<div class="stage">
+<section class="slide title" data-n="1">
+<div class="title-wrap">
+  <div class="brand"><img src="/slides/voice-agent-101/assets/logos/studio1-logo-on-light.svg" alt="Studio1"></div>
+  <h1 class="big">Voice Agent <span class="sel">101<i></i><i></i><i></i><i></i><span class="tag">for-absolute-beginners</span><svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 2.5 21 10.2l-7.6 2.3-3.3 7.8z"/></svg></span></h1>
+  <p class="sub">From "what is an LLM?" to your own AI that listens and talks back</p>
+  <p class="meta">Arindam Majumder · no AI background needed · bring your curiosity</p>
+</div>
+<aside class="notes">Hi everyone, I&#x27;m Arindam. Today is Voice Agent 101, and I mean 101: you don&#x27;t need to know anything about AI to follow along. We&#x27;ll start from zero, with what an LLM even is, and by the end you&#x27;ll see how to build an AI you can actually talk to. If anything feels confusing, stop me and ask. That&#x27;s the whole point of today.</aside></section>
+<section class="slide " data-n="2">
+<div class="about">
+  <img class="av" src="/slides/voice-agent-101/assets/img/channel-avatar.webp" alt="Arindam Majumder">
+  <div>
+    <h1>Hi, I'm Arindam</h1>
+    <ul class="checks plain">
+      <li class="r">Co-founder of <b>Studio1</b>: we make developer content, docs and videos</li>
+      <li class="r">I maintain <b>awesome-ai-apps</b>: 17k+ stars of AI agent examples on GitHub</li>
+      <li class="r">I make videos about AI agents on YouTube: <b>@Arindam_1729</b></li>
+    </ul>
+  </div>
+</div>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Quickly, about me. I co-founded Studio1, where we make developer content, docs and videos. I also maintain awesome-ai-apps, a GitHub repo of AI agent examples that about seventeen thousand people have starred, and the code we&#x27;ll look at today comes from there. And I make videos about AI agents on YouTube. That&#x27;s enough about me.</aside></section>
+<section class="slide " data-n="3">
+<h1>You've probably already talked to an AI</h1>
+
+<div class="body"><div class="apps">
+  <div class="app r"><img class="big" src="/slides/voice-agent-101/assets/logos/openai.svg" alt=""><h3>ChatGPT Voice</h3></div>
+  <div class="app r"><img class="big" src="/slides/voice-agent-101/assets/logos/claude-color.svg" alt=""><h3>Claude voice mode</h3></div>
+  <div class="app r"><img class="big" src="/slides/voice-agent-101/assets/logos/gemini-color.svg" alt=""><h3>Gemini Live</h3></div>
+</div>
+</div>
+<p class="foot r">You talk. It <b>listens</b>, <b>thinks</b> and <b>talks back</b>, like a phone call.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Quick show of hands: who has talked to ChatGPT, Claude or Gemini out loud, not typed, actually spoken? Keep your hands up if it talked back to you. In all three apps you just talk, and it listens, thinks for a moment, and answers in a voice, almost like a phone call. Ever wondered what&#x27;s happening inside? That&#x27;s what today is about.</aside></section>
+<section class="slide title" data-n="4">
+<div class="promise">
+  <p class="kick r">my promise for today</p>
+  <h1 class="big">By the end, you can build <span class="sel">your own<i></i><i></i><i></i><i></i><span class="tag">your-voice-agent</span><svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 2.5 21 10.2l-7.6 2.3-3.3 7.8z"/></svg></span></h1>
+  <p class="sub r">a simple version of ChatGPT Voice, in about <span class="cc">40 lines</span> of Python</p>
+  <p class="meta r">and you'll know what every piece does</p>
+</div>
+<aside class="notes">So here&#x27;s my promise. By the end of this session you&#x27;ll be able to build your own version of that: a simple voice assistant you can talk to, in about 40 lines of Python. And you&#x27;ll understand every piece of it, not just copy and paste. To get there, we need a few building blocks first.</aside></section>
+<section class="slide " data-n="5">
+<h1>The plan for today</h1>
+
+<div class="body"><div class="cards c3 map">
+  <div class="card r"><span class="n">1</span><h3>What's an AI agent?</h3></div>
+  <div class="card r"><span class="n">2</span><h3>The brain: LLMs</h3></div>
+  <div class="card r"><span class="n">3</span><h3>Inside an agent</h3></div>
+  <div class="card r"><span class="n">4</span><h3>Voice agents</h3></div>
+  <div class="card r"><span class="n">5</span><h3>Two ways to build one</h3></div>
+  <div class="card r hl"><span class="n">6</span><h3>Build it, live</h3></div>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Here&#x27;s the plan. First, what an AI agent is. Then the brain inside it, the LLM. Then the other parts of an agent. Then we give it ears and a mouth, which makes it a voice agent. Then I&#x27;ll show you two ways to build one, and finally we build one, live.</aside></section>
+<section class="slide " data-n="6">
+<div class="idx"><span class="no">01</span><span>AI agents</span></div>
+<h1>A chatbot tells you. An agent does it.</h1>
+
+<div class="body"><div class="cols two">
+  <div class="card r">
+    <p class="k off">a chatbot</p>
+    <div class="bubble you">Book me a train to Delhi this Friday</div>
+    <div class="bubble bot">Sure! Open the booking app, search for trains, pick a seat, then pay...</div>
+  </div>
+  <div class="card r">
+    <p class="k">an agent</p>
+    <div class="bubble you">Book me a train to Delhi this Friday</div>
+    <div class="bubble bot">Done! Booked the 6 AM train, seat B3-42. The ticket is in your email.</div>
+  </div>
+</div>
+</div>
+<p class="foot r">a made-up example, but that's the difference: an agent can <b>take actions</b></p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Let&#x27;s start with the word agent. Imagine you ask for a train ticket to Delhi this Friday. A chatbot explains how to do it: open the app, search, pick a seat, pay. Helpful, but you still do all the work. An agent actually does it: it searches, books and emails you the ticket. This example is made up, but that&#x27;s the difference. A chatbot talks. An agent takes actions.</aside></section>
+<section class="slide memeslide" data-n="7"><div class="memewrap"><figure class="meme" style="--tilt:-1.2deg"><span class="mtag">meme-break</span><div class="mimg" style="width:1230px;height:820px"><img src="/slides/voice-agent-101/assets/memes/distracted.webp" alt=""><span class="ml chip r" style="left:26%;top:58%;font-size:40px;--rot:0deg">an AI agent that<br>just books it</span><span class="ml chip" style="left:57%;top:44%;font-size:52px;--rot:0deg">me</span><span class="ml chip" style="left:84%;top:76%;font-size:36px;--rot:0deg">a chatbot that<br>explains the steps</span></div></figure></div>
+<aside class="notes">Quick meme break. This is all of us now. We&#x27;ve got a chatbot that patiently explains the steps, and then an agent walks past that just does the thing. Sorry, chatbot.</aside></section>
+<section class="slide " data-n="8">
+<h1>So, what is an AI agent?</h1>
+
+<div class="body"><div class="verdict r"><p>An AI agent is an AI that can <b>take actions</b> to finish a goal you give it, not just answer you.</p></div>
+<ul class="checks">
+  <li class="r">It works out <b>the steps</b> by itself</li>
+  <li class="r">It uses <b>tools</b>: search, apps, code</li>
+  <li class="r">It keeps going <b>until the job is done</b></li>
+</ul>
+</div>
+<p class="foot r">Every agent has a brain. Let's meet it.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">So my one-line definition: an AI agent is an AI that can take actions to finish a goal you give it. It works out the steps itself, it uses tools like search, apps or code, and it keeps going until the job is done. Every agent has a brain at its center, and that brain is something you&#x27;ve already used: an LLM. Let&#x27;s meet it.</aside></section>
+<section class="slide " data-n="9">
+<div class="idx"><span class="no">02</span><span>The brain</span></div>
+<h1>Let's play a game</h1>
+<p class="lede">finish each sentence, out loud</p>
+<div class="body">
+<div class="round"><div class="bigq">Ctrl + C, Ctrl + <span class="blank">_ _ _</span></div><div class="guesses r"><span class="who">AI guessed</span><div class="guess hl">V<small>94%</small></div><div class="guess">X<small>3%</small></div><div class="guess">A<small>0.4%</small></div></div></div>
+<div class="round"><div class="bigq r">All izz <span class="blank">_ _ _</span></div><div class="guesses r"><span class="who">AI guessed</span><div class="guess hl">well<small>62%</small></div><div class="guess">ed<small>7%</small></div><div class="guess">Well<small>4%</small></div></div></div>
+</div>
+<p class="foot r">You just did what an LLM does: <b>guess the next word</b>.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Let&#x27;s play a game. I start a sentence, you finish it, out loud. Ctrl C, Ctrl... V! Of course. Here&#x27;s what an AI model guessed when I typed the same thing on my laptop: V, 94% sure. X comes second, cut instead of paste. Round two, for the 3 Idiots fans: All izz... well! The model says well, 62%. Notice its second guess is just &#x27;ed&#x27;, a piece of a word. Hold that thought, we&#x27;ll come back to it. Congratulations: you just did exactly what an LLM does. It guesses the next word.</aside></section>
+<section class="slide " data-n="10">
+<h1>Your phone keyboard already does this</h1>
+
+<div class="body"><div class="split">
+  <div class="phone r">
+    <div class="field">Happy <span class="caret"></span></div>
+    <div class="sugg"><span class="top">birthday</span><span>new</span><span>to</span></div>
+    <div class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <ul class="checks plain">
+    <li class="r">You type "Happy", it suggests "birthday"</li>
+    <li class="r">It learned that from <b>what people usually type</b></li>
+    <li class="r">An LLM is the same idea, trained on <mark>a giant library of text</mark>, so its guesses are far better</li>
+  </ul>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">You&#x27;ve all seen this. You type Happy, and your phone keyboard suggests birthday. It doesn&#x27;t understand birthdays. It has just seen that word come after Happy many times. An LLM is the same idea, scaled up massively. Instead of your texts, it learned from a giant library of text: websites, books, code. So its guesses are far, far better.</aside></section>
+<section class="slide " data-n="11">
+<h1>L, L, M, in plain words</h1>
+
+<div class="body"><div class="cards c3">
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg></span><h3><span class="cc">L</span>arge</h3><p>billions of tiny knobs inside. Llama 3.2 3B has about 3 billion</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.15c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z"/></svg></span><h3><span class="cc">L</span>anguage</h3><p>it learned from text: websites, books, code, chats</p></div>
+  <div class="card r hl"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M152,96H104a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V104A8,8,0,0,0,152,96Zm-8,48H112V112h32Zm88,0H216V112h16a8,8,0,0,0,0-16H216V56a16,16,0,0,0-16-16H160V24a8,8,0,0,0-16,0V40H112V24a8,8,0,0,0-16,0V40H56A16,16,0,0,0,40,56V96H24a8,8,0,0,0,0,16H40v32H24a8,8,0,0,0,0,16H40v40a16,16,0,0,0,16,16H96v16a8,8,0,0,0,16,0V216h32v16a8,8,0,0,0,16,0V216h40a16,16,0,0,0,16-16V160h16a8,8,0,0,0,0-16Zm-32,56H56V56H200v95.87s0,.09,0,.13,0,.09,0,.13V200Z"/></svg></span><h3><span class="cc">M</span>odel</h3><p>a program that makes one guess: the next word</p></div>
+</div>
+</div>
+<p class="foot r">ChatGPT, Claude and Gemini all have an LLM at their core.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">LLM stands for Large Language Model. Large, because it has billions of tiny knobs inside, called parameters. The small model I ran on my laptop for these slides, Llama 3.2 3B, has about 3 billion. Language, because it learned from text. And Model: a program that makes one guess, the next word. ChatGPT, Claude and Gemini all have one of these at their core.</aside></section>
+<section class="slide figslide" data-n="12"><div class="figstack"><img src="/slides/voice-agent-101/assets/img/next-token-1.webp" alt=""><img src="/slides/voice-agent-101/assets/img/next-token-2.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/next-token.webp" alt="" class="r"></div>
+<aside class="notes">Let&#x27;s see it for real. I typed: The capital of India is, and asked the model for its guesses. It gives every possible next word a score. New comes first at 53%, then a, located, and Delhi at 6%. Every other token in its vocabulary gets a tiny chance too. Then it picks one, here the top one, New, and adds it to the text. These are real numbers from Llama 3.2 running on my laptop.</aside></section>
+<section class="slide figslide" data-n="13"><div class="figstack"><img src="/slides/voice-agent-101/assets/img/next-token-loop-1.webp" alt=""><img src="/slides/voice-agent-101/assets/img/next-token-loop-2.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/next-token-loop-3.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/next-token-loop-4.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/next-token-loop-5.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/next-token-loop-6.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/next-token-loop.webp" alt="" class="r"></div>
+<aside class="notes">Then it does the same thing again, with the new word included. After New, it&#x27;s 99.7% sure the next word is Delhi. York is in there too, but only just. Then a comma, then which, is, also. One word at a time, each time reading everything so far. That&#x27;s why ChatGPT looks like it&#x27;s typing: it really is producing the answer one piece at a time. It stops when it picks a special end token.</aside></section>
+<section class="slide memeslide" data-n="14"><div class="memewrap"><figure class="meme" style="--tilt:-1.2deg"><span class="mtag">meme-break</span><div class="mimg" style="width:860px;height:860px"><img src="/slides/voice-agent-101/assets/memes/drake.webp" alt=""><span class="ml panel" style="left:75%;top:25%;font-size:50px;--rot:0deg;width:44%">AI is a robot brain that thinks like a human</span><span class="ml panel r" style="left:75%;top:75%;font-size:50px;--rot:0deg;width:44%">AI is very, very good autocomplete</span></div></figure></div>
+<aside class="notes">So if you remember one thing about LLMs: it&#x27;s not a robot brain that thinks like a human. It&#x27;s very, very good autocomplete. That&#x27;s not an insult. Really good autocomplete turns out to be incredibly useful.</aside></section>
+<section class="slide " data-n="15">
+<h1>Small detail: it reads tokens, not words</h1>
+<p class="lede">pieces of words. To the model, each piece is just a number</p>
+<div class="body">
+<div class="tokline r"><p>"I love building voice agents!"</p><div class="tokrow"><div class="tok"><span>I</span><em>40</em></div><div class="tok"><span><i>·</i>love</span><em>3021</em></div><div class="tok"><span><i>·</i>building</span><em>4857</em></div><div class="tok"><span><i>·</i>voice</span><em>7899</em></div><div class="tok"><span><i>·</i>agents</span><em>13307</em></div><div class="tok"><span>!</span><em>0</em></div></div></div>
+<div class="tokline r"><p>"Unbelievable"</p><div class="tokrow"><div class="tok"><span>Un</span><em>1844</em></div><div class="tok"><span>belie</span><em>32898</em></div><div class="tok"><span>vable</span><em>24694</em></div></div></div>
+<div class="tokline r"><p>"Namaste, kaise ho?"</p><div class="tokrow"><div class="tok"><span>Nam</span><em>72467</em></div><div class="tok"><span>aste</span><em>5642</em></div><div class="tok"><span>,</span><em>11</em></div><div class="tok"><span><i>·</i>k</span><em>597</em></div><div class="tok"><span>aise</span><em>4105</em></div><div class="tok"><span><i>·</i>ho</span><em>11640</em></div><div class="tok"><span>?</span><em>30</em></div></div></div>
+</div>
+<p class="foot r">Llama 3.2 knows 128,256 different tokens. The dot is a space.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">One small detail. The model doesn&#x27;t really read words, it reads tokens: pieces of words. Here&#x27;s the actual tokenizer from Llama 3.2. I love building voice agents is six tokens, one per word plus the exclamation mark. Unbelievable gets split into three pieces. And Namaste, kaise ho? becomes seven. Under each piece is its number, which is all the model actually sees. This one knows about 128 thousand different tokens.</aside></section>
+<section class="slide " data-n="16">
+<h1>How does it get so good at guessing?</h1>
+
+<div class="body"><div class="flow">
+  <div class="step r"><span class="num">1</span><h3>Read</h3><p>a huge pile of text: websites, books, code</p></div>
+  <svg class="arw" viewBox="0 0 60 30"><path d="M4 15 H52 M40 5 L54 15 L40 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="step r"><span class="num">2</span><h3>Guess</h3><p>hide the next word and try to guess it</p></div>
+  <svg class="arw" viewBox="0 0 60 30"><path d="M4 15 H52 M40 5 L54 15 L40 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="step r"><span class="num">3</span><h3>Fix</h3><p>wrong? nudge the knobs a tiny bit</p></div>
+</div>
+<ul class="checks plain">
+  <li class="r">Repeat over <b>trillions of words</b>, on huge GPU clusters</li>
+  <li class="r">Nobody types facts in. It picks them up from <mark>patterns in the text</mark></li>
+</ul></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">So how does it get this good? Training is basically this game, played an enormous number of times. Take some text, hide the next word, let the model guess, and if it&#x27;s wrong, nudge its knobs a tiny bit so it does better next time. Repeat that over trillions of words on huge clusters of GPUs. Nobody types in the fact that Delhi is the capital. The model picks it up from patterns in all that text.</aside></section>
+<section class="slide " data-n="17">
+<div class="idx"><span class="no">03</span><span>Inside an agent</span></div>
+<h1>On its own, an LLM is stuck in a box</h1>
+
+<div class="body"><ul class="checks">
+  <li class="r warn">It only knows what it read in training: <b>no today's news or weather</b></li>
+  <li class="r warn">It can't <b>do</b> anything: no booking, no emails, no apps</li>
+  <li class="r warn">It forgets you between chats, unless we <b>give it memory</b></li>
+  <li class="r warn">It can sound very sure and <b>still be wrong</b></li>
+</ul>
+<div class="verdict r"><p>The fix: give it tools, memory and a loop. Now it's an <span class="cc">agent</span>.</p></div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">But on its own, an LLM is stuck in a box. It only knows what it read during training, so it can&#x27;t tell you today&#x27;s weather. It can&#x27;t do anything in the world, only produce text. It forgets you between chats. And it can sound very confident while being wrong. The fix is to give it tools, memory and a loop. And that&#x27;s what turns an LLM into an agent.</aside></section>
+<section class="slide memeslide" data-n="18"><div class="memewrap"><figure class="meme" style="--tilt:-1.2deg"><span class="mtag">meme-break</span><div class="mimg" style="width:958px;height:860px"><img src="/slides/voice-agent-101/assets/memes/pigeon.webp" alt=""><span class="ml chip" style="left:79%;top:24%;font-size:34px;--rot:0deg">a fact it just<br>made up</span><span class="ml chip" style="left:30%;top:76%;font-size:44px;--rot:0deg">the LLM</span><span class="ml chip r" style="left:52%;top:91%;font-size:48px;--rot:0deg">Is this the truth?</span></div></figure></div>
+<aside class="notes">This is what people call hallucination. The model looks at something it just made up and confidently presents it as a fact. Sometimes it&#x27;s a butterfly. That&#x27;s one big reason agents use tools to check things instead of guessing.</aside></section>
+<section class="slide figslide" data-n="19"><div class="figstack"><img src="/slides/voice-agent-101/assets/img/agent-anatomy-1.webp" alt=""><img src="/slides/voice-agent-101/assets/img/agent-anatomy-2.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/agent-anatomy-3.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/agent-anatomy-4.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/agent-anatomy.webp" alt="" class="r"></div>
+<aside class="notes">So here&#x27;s an agent. In the middle, the LLM, the brain. Around it: instructions, also called the system prompt, which say who it is and what it should do. Tools are its hands: search the web, check the weather, send a message, run code. Memory is its notebook, so it remembers the conversation. And the loop keeps it going step by step until the job is done. A chatbot is just the brain. An agent has all five.</aside></section>
+<section class="slide figslide" data-n="20"><div class="figstack"><img src="/slides/voice-agent-101/assets/img/agent-loop-1.webp" alt=""><img src="/slides/voice-agent-101/assets/img/agent-loop-2.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/agent-loop-3.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/agent-loop-4.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/agent-loop.webp" alt="" class="r"></div>
+<aside class="notes">Here&#x27;s the loop in action. Someone asks: should I carry an umbrella in Kolkata today? The agent thinks: I need today&#x27;s weather. It acts by calling a weather tool. It looks at the result: 80 percent chance of rain. Is that enough to answer? Yes, so it answers: carry one. If it wasn&#x27;t enough, it would go round the loop again. The forecast here is made up, but this think, act, look loop is how real agents work.</aside></section>
+<section class="slide " data-n="21">
+<div class="idx"><span class="no">04</span><span>Voice agents</span></div>
+<h1>A voice agent is an agent you talk to</h1>
+<p class="lede">same brain. We just give it ears and a mouth</p>
+<div class="body">
+<div class="cards c3">
+  <div class="card r"><span class="tile xl"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,104a8,8,0,0,1-16,0,72,72,0,0,0-144,0c0,26.7,8.53,34.92,17.57,43.64C82.21,156,92,165.41,92,188a36,36,0,0,0,36,36c10.24,0,18.45-4.16,25.83-13.09a8,8,0,1,1,12.34,10.18C155.81,233.64,143,240,128,240a52.06,52.06,0,0,1-52-52c0-15.79-5.68-21.27-13.54-28.84C52.46,149.5,40,137.5,40,104a88,88,0,0,1,176,0Zm-38.13,57.08A8,8,0,0,0,166.93,164,8,8,0,0,1,152,160c0-9.33,4.82-15.76,10.4-23.2,6.37-8.5,13.6-18.13,13.6-32.8a48,48,0,0,0-96,0,8,8,0,0,0,16,0,32,32,0,0,1,64,0c0,9.33-4.82,15.76-10.4,23.2-6.37,8.5-13.6,18.13-13.6,32.8a24,24,0,0,0,44.78,12A8,8,0,0,0,177.87,161.08Z"/></svg></span><h3>Ears</h3><p class="k">STT: speech-to-text</p><p>turns your voice into text</p></div>
+  <div class="card r hl"><span class="tile xl"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></svg></span><h3>Brain</h3><p class="k">LLM</p><p>the agent you just saw</p></div>
+  <div class="card r"><span class="tile xl"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></svg></span><h3>Mouth</h3><p class="k">TTS: text-to-speech</p><p>turns its reply back into a voice</p></div>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Now, voice. A voice agent is simply an agent you can talk to. The brain stays the same. We add ears: speech-to-text, or STT, which turns your voice into text. And a mouth: text-to-speech, or TTS, which turns the reply back into a voice. Ears, brain, mouth. Remember those three words.</aside></section>
+<section class="slide figslide" data-n="22"><div class="figstack"><img src="/slides/voice-agent-101/assets/img/voice-pipeline-1.webp" alt=""><img src="/slides/voice-agent-101/assets/img/voice-pipeline-2.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/voice-pipeline-3.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/voice-pipeline.webp" alt="" class="r"></div>
+<aside class="notes">Here&#x27;s the whole relay. You speak, and that&#x27;s just audio. The ears, STT, turn it into text: what&#x27;s the capital of India? The brain, the LLM, reads that and writes a reply: it&#x27;s New Delhi. The mouth, TTS, turns that into speech, and you hear it. Then it goes back to listening. In the example we&#x27;ll look at, Sarvam does the ears and mouth and Qwen3 on Nebius is the brain. Later today we&#x27;ll wire exactly this relay together ourselves, in LiveKit.</aside></section>
+<section class="slide " data-n="23">
+<h1>Where you'll meet voice agents</h1>
+
+<div class="body"><div class="cards c2">
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z"/></svg></span><h3>Customer support calls</h3><p>answers questions, hands off to a human when stuck</p><p class="path">customer_support_agent</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,200H40V72H216V200Zm-56-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,136Z"/></svg></span><h3>Clinic front desk</h3><p>books appointments, answers FAQs</p><p class="path">healthcare_contact_center</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M146.34,109.66a8,8,0,0,1,0-11.32L180.69,64H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8V96a8,8,0,0,1-16,0V75.31l-34.34,34.35a8,8,0,0,1-11.32,0Zm77.54,73.42A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.51l21.12,47.16,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,15.93,15.93,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.06-24.35,20.72a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z"/></svg></span><h3>Sales calls in seconds</h3><p>calls a new lead the moment they sign up</p><p class="path">speed_to_lead_agent</p></div>
+  <div class="card r hl"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></svg></span><h3>A tutor or interview coach</h3><p>practise speaking any time: your first project?</p><p class="path">your idea here</p></div>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Where do these show up? Customer support lines, clinic front desks booking appointments, sales teams calling new leads within seconds. All three of these are real examples in the awesome-ai-apps repo, and the folder names are on the slide. And the yellow one is for you: a tutor or an interview coach you can practise with any time. That&#x27;s a great first project.</aside></section>
+<section class="slide " data-n="24">
+<h1>Why voice is harder than chat</h1>
+
+<div class="body"><div class="cards c2">
+  <div class="card r hl"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z"/></svg></span><h3>It has to be fast</h3><p>people usually reply in about <b>200 ms</b>. A long pause feels broken</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></svg></span><h3>Knowing when you're done</h3><p>did you finish, or are you just thinking? ("turn detection")</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M188,88a27.75,27.75,0,0,0-12,2.71V60a28,28,0,0,0-41.36-24.6A28,28,0,0,0,80,44v6.71A27.75,27.75,0,0,0,68,48,28,28,0,0,0,40,76v76a88,88,0,0,0,176,0V116A28,28,0,0,0,188,88Zm12,64a72,72,0,0,1-144,0V76a12,12,0,0,1,24,0v44a8,8,0,0,0,16,0V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V60a12,12,0,0,1,24,0v68.67A48.08,48.08,0,0,0,120,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V116a12,12,0,0,1,24,0Z"/></svg></span><h3>You can interrupt it</h3><p>it has to stop talking and listen ("barge-in")</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></svg></span><h3>The real world is noisy</h3><p>fans, traffic, accents, Hindi and English in one sentence</p></div>
+</div>
+</div>
+<p class="foot r">200 ms: the typical gap between turns in conversation, across 10 languages (Stivers et al., 2009)</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Voice is harder than chat for a few reasons. Speed: in normal conversation, people usually reply within about 200 milliseconds. A study across 10 languages found that. So a two-second pause from an AI feels broken. Then turn detection: are you done talking, or just thinking? Interruptions: if you cut it off, it should stop and listen. And real rooms are noisy, with accents and mixed languages. Good voice tools handle these for you.</aside></section>
+<section class="slide memeslide" data-n="25"><div class="memewrap"><div class="memeside"><p class="kick">voice agents be like</p><h2>Me waiting for my voice agent to reply</h2><p class="r">when the ears, the brain and the mouth each take their sweet time</p></div><figure class="meme" style="--tilt:-1.2deg"><span class="mtag">meme-break</span><div class="mimg" style="width:606px;height:820px"><img src="/slides/voice-agent-101/assets/memes/skeleton.webp" alt=""></div></figure></div>
+<aside class="notes">This is what a slow voice agent feels like. If the ears, the brain and the mouth each take a second, you sit there for three or four seconds after every sentence. Nobody wants to talk to that.</aside></section>
+<section class="slide figslide" data-n="26"><div class="figstack"><img src="/slides/voice-agent-101/assets/img/two-ways-1.webp" alt=""><img src="/slides/voice-agent-101/assets/img/two-ways.webp" alt="" class="r"></div>
+<aside class="notes">There are two main ways to build one. The first is the pipeline we just saw: STT, then LLM, then TTS. Three models and three hand-offs, but you can swap any part and read the text at every step. The second is speech-to-speech: one model that hears audio and speaks audio directly, like Gemini Live. No hand-offs, the fewest lines of code, and it hears your tone too. Both can hold a real conversation. You&#x27;re trading control for simplicity.</aside></section>
+<section class="slide memeslide" data-n="27"><div class="memewrap"><div class="memeside"><p class="kick">true story</p><h2>Picking your first voice agent stack</h2></div><figure class="meme" style="--tilt:1.2deg"><span class="mtag">meme-break</span><div class="mimg" style="width:568px;height:860px"><img src="/slides/voice-agent-101/assets/memes/two-buttons.webp" alt=""><span class="ml chip" style="left:25%;top:13%;font-size:30px;--rot:-12deg">the pipeline</span><span class="ml chip" style="left:63%;top:9%;font-size:30px;--rot:-12deg">Gemini Live</span><span class="ml chip r" style="left:50%;top:93%;font-size:32px;--rot:0deg">beginners on day one</span></div></figure></div>
+<aside class="notes">And this is everyone the first time they hear there are two ways to build a voice agent. Don&#x27;t sweat. Next slide, I&#x27;ll tell you which button we&#x27;re pressing today. Spoiler: both.</aside></section>
+<section class="slide " data-n="28">
+<div class="idx"><span class="no">05</span><span>Two ways to build</span></div>
+<h1>Which one should you pick?</h1>
+
+<div class="body"><div class="cols two">
+  <div class="card r">
+    <p class="k">1 · the pipeline</p>
+    <ul class="checks small">
+      <li>choose every part, like Sarvam for Indian languages</li>
+      <li>read the text at every step, so it's easy to debug</li>
+      <li class="warn">more pieces, more API keys, a bit more delay</li>
+    </ul>
+  </div>
+  <div class="card r hl">
+    <p class="k">2 · speech-to-speech</p>
+    <ul class="checks small">
+      <li>one model, about 40 lines, fastest to start</li>
+      <li>sounds natural, hears your tone, you can interrupt it</li>
+      <li class="warn">less control over each step</li>
+    </ul>
+  </div>
+</div>
+<div class="verdict small r"><p>Good news: in LiveKit, switching between them is <b>one block of code</b>. We'll build Gemini Live first, then swap in the pipeline.</p></div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">So which one? The pipeline gives you control: choose every part, like Sarvam for Indian languages, and see the text at every step. The cost is more pieces, more keys and a bit more delay. Speech-to-speech is one model and about 40 lines. It sounds natural and handles interruptions, but you control less. And here&#x27;s the good news: with LiveKit, you don&#x27;t have to choose forever. Switching between the two is one block of code. So we&#x27;ll build Gemini Live first, then swap in the pipeline and hear the difference.</aside></section>
+<section class="slide " data-n="29">
+<div class="idx"><span class="no">Q</span><span>One question before the demo</span></div>
+<h1 class="q">In a voice agent, which part is the mouth?</h1>
+
+<div class="body"><div class="quiz"><div class="opts"><div class="opt"><span class="L">A</span><span>STT</span></div><div class="opt"><span class="L">B</span><span>LLM</span></div><div class="opt"><span class="L">C</span><span>TTS</span></div><div class="opt"><span class="L">D</span><span>LiveKit</span></div></div><div class="opts ans r"><div class="dim"></div><div class="dim"></div><div class="ok"><span class="stamp">correct!</span></div><div class="dim"></div></div></div>
+</div>
+<p class="foot r">TTS, text-to-speech, is the mouth. STT is the ears, and the LLM is the brain.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">One quick question before the demo, to see who&#x27;s still with me. In a voice agent, which part is the mouth? STT, LLM, TTS, or LiveKit? Shout it out! ... It&#x27;s C, TTS, text-to-speech. STT is the ears, the LLM is the brain, and LiveKit just carries the audio around. Keep those in mind, because in a few minutes we&#x27;re going to swap them.</aside></section>
+<section class="slide title" data-n="30">
+<div class="demo">
+  <div class="title-wrap">
+    <div class="brand"><img src="/slides/voice-agent-101/assets/logos/studio1-logo-on-light.svg" alt="Studio1"></div>
+    <h1 class="big">Demo <span class="cc">time</span></h1>
+    <p class="sub">keys, then the code, then we run it twice</p>
+    <p class="meta"><code>voice_agents/livekit_gemini_agents</code></p>
+  </div>
+  <figure class="meme" style="--tilt:1.5deg"><span class="mtag">meme-break</span><div class="mimg" style="width:860px;height:418px"><img src="/slides/voice-agent-101/assets/memes/this-is-fine.webp" alt=""><span class="ml chip r" style="left:26%;top:18%;font-size:30px;--rot:0deg">me, doing a live demo<br>on college Wi-Fi</span></div></figure>
+</div>
+<aside class="notes">Demo time! Here&#x27;s the plan. First, the keys you need and how to get them. Then we walk through the code line by line. Then we run it twice: once with Gemini Live, and once with the pipeline, by swapping one block. And yes, this is me doing a live demo on college Wi-Fi. If it misbehaves, I have a recording.</aside></section>
+<section class="slide " data-n="31">
+<div class="idx"><span class="no">06</span><span>Demo: what you need</span></div>
+<h1>What you need</h1>
+
+<div class="body"><div class="cards c3">
+  <div class="card r hl"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,128a8,8,0,0,1-3,6.25l-40,32a8,8,0,1,1-10-12.5L107.19,128,75,102.25a8,8,0,1,1,10-12.5l40,32A8,8,0,0,1,128,128Zm48,24H136a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm56-96V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z"/></svg></span><h3>To run it</h3><p>Python 3.11+ (uv installs it for you), git, and a free <b>Gemini key</b>. That's all.</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></span><h3>In the browser</h3><p>optional: a free LiveKit Cloud project, plus the LiveKit CLI</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></svg></span><h3>The pipeline</h3><p>optional: a Sarvam key (₹100 free credits) and a Nebius key</p></div>
+</div>
+</div>
+<p class="foot r">Everything goes in one <code>.env</code> file. The repo has a <code>.env.example</code> that lists each key.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">What do you need? To run it, just Python, git and one free Gemini key. uv will even install Python for you. If you want to talk to it in the browser, add a free LiveKit Cloud project. And for the pipeline version, a Sarvam key, which comes with 100 rupees of free credits, and a Nebius key. All the keys go in one .env file, and the repo has an example file that lists them.</aside></section>
+<section class="slide " data-n="32">
+<div class="idx"><span class="no">06</span><span>Demo: keys</span></div>
+<h1>Get your Gemini key (2 minutes)</h1>
+
+<div class="body"><div class="guide">
+  <ol>
+    <li class="r">Open <code>aistudio.google.com/apikey</code></li>
+    <li class="r">Sign in with a <b>personal Gmail</b><small>college accounts often can't create keys</small></li>
+    <li class="r">Accept the terms. New accounts get a key automatically<small>no key? click "Create API key"</small></li>
+    <li class="r">Copy it into <code>.env</code><small><code>GOOGLE_API_KEY=your-key</code></small></li>
+  </ol>
+  <div class="mockwrap r">
+    <div class="mock">
+      <div class="bar"><i></i><i></i><i></i><span>aistudio.google.com/apikey</span></div>
+      <div class="inner">
+        <h4>API keys</h4>
+        <div class="btn">Create API key</div>
+        <div class="row"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg></span><span class="dots">••••••••••••••••</span><span class="copy">copy</span></div>
+      </div>
+    </div>
+    <p>what to look for (a sketch, not the real page)</p>
+  </div>
+</div>
+</div>
+<p class="foot r">Never commit <code>.env</code> or paste your key online. Google blocks leaked keys.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Let&#x27;s get the Gemini key, it takes two minutes. Open aistudio.google.com/apikey and sign in. Use your personal Gmail: college Google accounts are often locked down and can&#x27;t create keys. Accept the terms. If you&#x27;re new, Google creates a project and a key for you automatically. If not, click Create API key. Copy it into your .env file as GOOGLE_API_KEY. And please don&#x27;t push your .env to GitHub: Google detects leaked keys and blocks them.</aside></section>
+<section class="slide " data-n="33">
+<div class="idx"><span class="no">06</span><span>Demo: keys</span></div>
+<h1>Get your LiveKit keys (for the browser)</h1>
+
+<div class="body"><div class="guide">
+  <ol>
+    <li class="r">Sign up free at <code>cloud.livekit.io</code><small>the Build plan, no card needed</small></li>
+    <li class="r">Create a project</li>
+    <li class="r">Settings, then API keys, then create a key<small>the secret is shown only once: copy it</small></li>
+    <li class="r">Copy three values into <code>.env</code><small><code>LIVEKIT_URL</code> · <code>LIVEKIT_API_KEY</code> · <code>LIVEKIT_API_SECRET</code></small></li>
+  </ol>
+  <div class="cli r">
+    <p class="k">and install the LiveKit CLI</p>
+    <pre>brew install livekit-cli          <span class="cm"># macOS</span>
+winget install LiveKit.LiveKitCLI  <span class="cm"># Windows</span>
+curl -sSL https://get.livekit.io/cli | bash
+lk cloud auth                      <span class="cm"># sign in once</span></pre>
+  </div>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">LiveKit keys are only needed to talk to your agent in the browser. Sign up free at cloud.livekit.io, the Build plan doesn&#x27;t need a card. Create a project, go to Settings, API keys, and create a key. The secret is shown only once, so copy it straight away. You need three values in your .env: the URL, the key and the secret. Also install the LiveKit CLI, brew on Mac, winget on Windows, or the curl script on Linux, and run lk cloud auth once to sign in.</aside></section>
+<section class="slide " data-n="34">
+<div class="idx"><span class="no">06</span><span>Demo: run it</span></div>
+<h1>Run it locally</h1>
+
+<div class="body"><pre class="r"><span class="cm"># 1. get the code</span>
+git clone https://github.com/Arindam200/awesome-ai-apps
+cd awesome-ai-apps/voice_agents/livekit_gemini_agents
+<span class="cm"># 2. install everything (uv installs Python too)</span>
+uv sync
+<span class="cm"># 3. add your keys</span>
+cp .env.example .env        <span class="cm"># then paste GOOGLE_API_KEY=...</span>
+<span class="cm"># 4. talk to it, right in your terminal</span>
+uv run python main.py console</pre>
+</div>
+<p class="foot r">In the browser: <code>uv run python main.py dev</code>, then open the Agent Console. The README has the one-line command.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Here&#x27;s the whole thing in four steps. Clone the repo and go into the livekit_gemini_agents folder. Run uv sync, which installs everything, even Python. Copy the example env file and paste in your Gemini key. Then run it in console mode, and you talk to it straight from your terminal, using your laptop&#x27;s mic and speaker. For the browser, you run it in dev mode instead and open the Agent Console. Before we run it, let&#x27;s look at what&#x27;s inside.</aside></section>
+<section class="slide " data-n="35">
+<div class="idx"><span class="no">06</span><span>The code, step by step</span></div>
+<h1>Step 1: load the tools and your keys</h1>
+
+<div class="body"><div class="split walk">
+<pre class="r">import logging
+
+from dotenv import load_dotenv<span class="mk">1</span>
+from livekit import agents, rtc<span class="mk">2</span>
+from livekit.agents import AgentServer, AgentSession, Agent
+from livekit.plugins import google<span class="mk">3</span>
+
+load_dotenv()<span class="mk">1</span></pre>
+<ul class="expl">
+  <li class="r"><span class="n">1</span><span><code>load_dotenv</code> reads your keys from the <code>.env</code> file</span></li>
+  <li class="r"><span class="n">2</span><span><code>livekit.agents</code>: the framework. A server, a session and an agent</span></li>
+  <li class="r"><span class="n">3</span><span><code>plugins.google</code>: the Gemini plug-in. Plug-ins are how you swap models later</span></li>
+</ul>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Step one, the top of main.py. load_dotenv reads the keys from your .env file, so you never paste them in the code. Then we import LiveKit&#x27;s agents framework: it gives us three things we&#x27;ll use, an AgentServer, an AgentSession and an Agent. And the Google plug-in, which is how LiveKit talks to Gemini. Plug-ins are the key idea: to use a different model, you import a different plug-in.</aside></section>
+<section class="slide " data-n="36">
+<div class="idx"><span class="no">06</span><span>The code, step by step</span></div>
+<h1>Step 2: model, voice, personality</h1>
+
+<div class="body"><pre class="r mid">REALTIME_MODEL = "gemini-3.8-live"<span class="mk">1</span>
+VOICE = "Zephyr"
+INSTRUCTIONS = """You are a friendly voice assistant, demoed live at "Studio1
+Across the Campus" at RCCIIT. Start by welcoming the audience: "Welcome to
+Studio1 Across the Campus! Arindam, Studio1's co-founder, is here..." ..."""<span class="mk">2</span>
+class VoiceAgent(Agent):<span class="mk">3</span>
+    def __init__(self) -> None:
+        super().__init__(instructions=INSTRUCTIONS)</pre>
+<div class="cards c3 tight">
+  <div class="card r"><h3><span class="n">1</span> Model + voice</h3><p>Google's current Live model + one of 30 voices</p></div>
+  <div class="card r hl"><h3><span class="n">2</span> Personality</h3><p>the system prompt: where it is, how to greet us</p></div>
+  <div class="card r"><h3><span class="n">3</span> The agent</h3><p>an Agent = its instructions (+ tools, later)</p></div>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Step two. We pick the model, gemini-3.8-live, and a voice, Zephyr. Then the instructions: this is the personality, the system prompt we talked about, in plain English. Ours tells it where it is, Studio1 Across the Campus here at RCCIIT, and to welcome you first. It&#x27;s the first thing you should change. And the agent itself is tiny: a VoiceAgent is just an Agent with those instructions. Later, this is where you&#x27;d add tools.</aside></section>
+<section class="slide " data-n="37">
+<div class="idx"><span class="no">06</span><span>The code, step by step</span></div>
+<h1>Step 3: start a session</h1>
+
+<div class="body"><div class="split walk">
+<pre class="r long">server = AgentServer()<span class="mk">1</span>
+@server.rtc_session(agent_name="gemini-voice-agent")<span class="mk">2</span>
+async def entrypoint(ctx: agents.JobContext):
+    session = AgentSession(<span class="mk">3</span>
+        llm=google.realtime.RealtimeModel(
+            model=REALTIME_MODEL,
+            voice=VOICE,
+            api_version="v1alpha",
+        )
+    )
+    await session.start(<span class="mk">4</span>
+        room=ctx.room,
+        agent=VoiceAgent(),
+    )
+    await session.generate_reply()<span class="mk">6</span>
+if __name__ == "__main__":
+    agents.cli.run_app(server)<span class="mk">5</span></pre>
+<ul class="expl">
+  <li class="r"><span class="n">1</span><span>the <b>server</b> waits for calls</span></li>
+  <li class="r"><span class="n">2</span><span>runs this when the agent joins a call (an <b>RTC session</b>)</span></li>
+  <li class="r"><span class="n">3</span><span>the <b>session</b> holds the model: Gemini Live, over its <code>v1alpha</code> endpoint</span></li>
+  <li class="r"><span class="n">4</span><span>join the room as your agent</span></li>
+  <li class="r"><span class="n">5</span><span>the CLI: <code>console</code>, <code>dev</code> or <code>start</code></span></li>
+  <li class="r hl"><span class="n">6</span><span>speak first: the greeting from the instructions</span></li>
+</ul>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Step three, the heart of it. The AgentServer waits for calls. The rtc_session decorator says: when this agent is asked to join a call, run this entrypoint function. RTC stands for real-time communication, more on that in a second. Inside, we create an AgentSession, which holds the model, here Gemini Live with our voice. The api_version line picks the Live endpoint that works with AI Studio keys today. Then we start the session in the room, as our VoiceAgent. And the last line gives us the command-line modes: console, dev and start. And one last line, generate_reply, makes the agent speak first, so it greets you with the welcome from its instructions. That&#x27;s the whole file.</aside></section>
+<section class="slide " data-n="38">
+<div class="idx"><span class="no">06</span><span>How LiveKit works</span></div>
+<h1>What's RTC?</h1>
+<p class="lede">real-time communication: live audio and video with almost no delay. Google Meet does it in your browser</p>
+<div class="body">
+<div class="cards c3">
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"/></svg></span><h3>Room</h3><p>the call. Ours is called <code>gemini-agent</code></p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg></span><h3>Participants</h3><p>everyone in the call: you, and your agent</p></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M56,96v64a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0ZM88,24a8,8,0,0,0-8,8V224a8,8,0,0,0,16,0V32A8,8,0,0,0,88,24Zm40,32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V64A8,8,0,0,0,128,56Zm40,32a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V96A8,8,0,0,0,168,88Zm40-16a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V80A8,8,0,0,0,208,72Z"/></svg></span><h3>Tracks</h3><p>what each participant sends: your voice, its voice</p></div>
+</div>
+<div class="verdict small r"><p>LiveKit runs the call for you, so your agent joins it like any other participant. (Console mode skips the call: handy for testing.)</p></div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">So what&#x27;s RTC? Real-time communication: sending live audio and video with almost no delay. It&#x27;s what Google Meet does in your browser, using a technology called WebRTC. LiveKit gives us three simple ideas. A room is the call. Participants are everyone in it: you and your agent. And tracks are what each one sends: your voice and its voice. LiveKit runs the call, and your agent joins it like a friend would. Console mode, which we&#x27;ll use first, skips the call entirely and just uses your laptop.</aside></section>
+<section class="slide figslide" data-n="39"><div class="figstack"><img src="/slides/voice-agent-101/assets/img/livekit-how-1.webp" alt=""><img src="/slides/voice-agent-101/assets/img/livekit-how-2.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/livekit-how-3.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/livekit-how-4.webp" alt="" class="r"><img src="/slides/voice-agent-101/assets/img/livekit-how.webp" alt="" class="r"></div>
+<aside class="notes">Here&#x27;s the whole flow when you run it in the browser. One: your agent server starts on your laptop, connects to LiveKit Cloud and waits, saying I&#x27;m gemini-voice-agent and I&#x27;m ready. Two: you open the Agent Console and join a room, asking for that agent. Three: LiveKit sends your agent a job, so the entrypoint function we just saw runs, and the agent joins the room. Four: the audio flows. Your voice goes to the agent, the agent streams it to Gemini Live, and Gemini&#x27;s voice comes back to you.</aside></section>
+<section class="slide title" data-n="40">
+<div class="title-wrap">
+  <div class="brand"><img src="/slides/voice-agent-101/assets/logos/studio1-logo-on-light.svg" alt="Studio1"></div>
+  <h1 class="big">Demo 1: <span class="cc">Gemini Live</span></h1>
+  <p class="sub">one model hears, thinks and talks</p>
+  <p class="meta"><code>uv run python main.py console</code></p>
+</div>
+<aside class="notes">Demo one. I&#x27;ll run it in console mode, and the first thing you&#x27;ll hear is it welcoming you to Studio1 Across the Campus. Then give me questions to ask it, anything you like. Then I&#x27;ll interrupt it mid-sentence so you can see it stop and listen. Notice how quickly it answers, and how natural the voice sounds.</aside></section>
+<section class="slide " data-n="41">
+<div class="idx"><span class="no">06</span><span>Swap the brain</span></div>
+<h1>Swap one block, get the pipeline</h1>
+
+<div class="body"><div class="swap">
+  <div class="side r">
+    <p class="lab">main.py<small>speech-to-speech</small></p>
+<pre>session = AgentSession(
+    llm=google.realtime.RealtimeModel(
+        model="gemini-3.8-live",
+        voice="Zephyr",
+        api_version="v1alpha",
+    )
+)</pre>
+  </div>
+  <div class="side new r">
+    <p class="lab">pipeline_agent.py<small>STT, then LLM, then TTS</small></p>
+<pre>session = AgentSession(
+    stt=sarvam.STT(model="saaras:v4"),   <span class="cm"># ears</span>
+    llm=openai.LLM.with_nebius(          <span class="cm"># brain</span>
+        model="Qwen/Qwen3-30B-A3B-Instruct-2507"),
+    tts=sarvam.TTS(model="bulbul:v3"),   <span class="cm"># mouth</span>
+    vad=silero.VAD.load(),               <span class="cm"># when you talk</span>
+)</pre>
+  </div>
+</div>
+</div>
+<p class="foot r">Everything else stays the same. Simplified: the file also sets the language and the Nebius URL.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Now the fun part. Remember the two ways? Here they are in code. On the left, what we just ran: one session with one model, Gemini Live. On the right, the pipeline: the same AgentSession, but with separate ears, brain and mouth. Sarvam&#x27;s speech-to-text as the ears, Qwen3 on Nebius as the brain, Sarvam&#x27;s text-to-speech as the mouth, and Silero VAD, which notices when you start and stop talking. Everything else in the file stays the same. That&#x27;s the power of plug-ins.</aside></section>
+<section class="slide title" data-n="42">
+<div class="title-wrap">
+  <div class="brand"><img src="/slides/voice-agent-101/assets/logos/studio1-logo-on-light.svg" alt="Studio1"></div>
+  <h1 class="big">Demo 2: <span class="cc">the pipeline</span></h1>
+  <p class="sub">Sarvam's ears and mouth, Qwen3 on Nebius as the brain</p>
+  <p class="meta"><code>uv run python pipeline_agent.py console</code> · needs <code>SARVAM_API_KEY</code> + <code>NEBIUS_API_KEY</code></p>
+</div>
+<aside class="notes">Demo two: the same agent as a pipeline. Same questions, so we can compare. Listen for the difference in speed and in the voice. And here&#x27;s a trick for this audience: I change one line, LANGUAGE, to hi-IN, and now it listens and talks in Hindi. Sarvam covers 22 Indian languages.</aside></section>
+<section class="slide " data-n="43">
+<h1>Make it yours</h1>
+
+<div class="body"><div class="cards c2">
+  <div class="card r hl"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,176,108Zm-1.07,48c-10.29,17.79-27.4,28-46.93,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.07-20a8,8,0,0,1,13.86,8Z"/></svg></span><h3>Change its personality</h3><pre class="mini">INSTRUCTIONS = "You are a friendly DSA
+interview coach. Ask one question at a time."</pre></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></svg></span><h3>Change its voice</h3><pre class="mini">VOICE = "Puck"   # 30 voices to try</pre></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.76,87.76,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></svg></span><h3>Speak your language</h3><pre class="mini">LANGUAGE = "hi-IN"   # in pipeline_agent.py</pre></div>
+  <div class="card r"><span class="tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg></span><h3>Give it a tool</h3><p>web search, weather, your class timetable. See <code>livekit_web_search_agent</code></p></div>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Your homework, and it&#x27;s the fun part: make it yours. The easiest change is the personality. Change one string and it becomes a DSA interview coach, or a hostel warden, or whatever you want. Change the voice: Gemini has thirty to choose from. In the pipeline version, change LANGUAGE to Hindi, Bengali, Tamil and more. And give it a tool, like web search. There&#x27;s an example of exactly that in the repo.</aside></section>
+<section class="slide " data-n="44">
+<h1>Go deeper: my voice agents playlist</h1>
+<p class="lede">3 videos: today's Gemini Live build, the full pipeline, and more</p>
+<div class="body">
+<div class="split playlist">
+  <figure class="shot r"><img src="/slides/voice-agent-101/assets/img/playlist.webp" alt="The Build Voice Agents With me playlist on YouTube: three videos"></figure>
+  <div class="qr r"><img src="/slides/voice-agent-101/assets/img/qr-playlist.svg" alt="QR code: Build Voice Agents With me playlist"><p>scan to watch</p></div>
+</div></div>
+
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">If you want to go further, I have a playlist called Build Voice Agents With me. Three videos. One builds exactly what we did today, Gemini Live with LiveKit. One builds the full pipeline with Pipecat, another framework. And one goes deeper into making voice agents reliable: interruptions and handing off to a human. Scan the QR code and it opens the playlist.</aside></section>
+<section class="slide " data-n="45">
+<h1>Keep going: 9 voice agents to learn from</h1>
+
+<div class="body"><div class="split res">
+  <ul class="checks plain">
+    <li class="r"><code>livekit_gemini_agents</code>: today's agent, both versions</li>
+    <li class="r"><code>livekit_web_search_agent</code>: Gemini + a web search tool</li>
+    <li class="r"><code>pipecat_agent</code>: the pipeline in Pipecat, another framework</li>
+    <li class="r"><code>customer_support_agent</code>: hands off to a manager</li>
+    <li class="r"><code>healthcare_contact_center</code>: books appointments</li>
+  </ul>
+  <div class="qrs r">
+    <div class="qr"><img src="/slides/voice-agent-101/assets/img/qr-voice-agents.svg" alt="QR code: awesome-ai-apps voice_agents folder"><p>the code</p></div>
+    <div class="qr"><img src="/slides/voice-agent-101/assets/img/qr-playlist.svg" alt="QR code: voice agents playlist on YouTube"><p>the videos</p></div>
+  </div>
+</div>
+</div>
+<p class="foot r">github.com/Arindam200/awesome-ai-apps/tree/main/voice_agents</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">And if you want to keep going, there are nine voice agent examples in awesome-ai-apps: today&#x27;s agent with both versions, one with a web search tool, the same pipeline in Pipecat, a customer support agent, and a clinic front desk. Scan the first QR code for the code and the second for the videos. Every folder has a README with the exact steps.</aside></section>
+<section class="slide memeslide" data-n="46"><div class="memewrap"><div class="memeside"><p class="kick">recap</p><h2>Your brain, one session later</h2><p>(the last level is homework)</p></div><figure class="meme" style="--tilt:-1.2deg"><span class="mtag">meme-break</span><div class="mimg" style="width:627px;height:880px"><img src="/slides/voice-agent-101/assets/memes/expanding-brain.webp" alt=""><span class="ml panel" style="left:24%;top:12.5%;font-size:34px;--rot:0deg;width:44%">typing to ChatGPT</span><span class="ml panel r" style="left:24%;top:37.5%;font-size:34px;--rot:0deg;width:44%">talking to ChatGPT Voice</span><span class="ml panel r" style="left:24%;top:62.5%;font-size:34px;--rot:0deg;width:44%">knowing it's just ears + brain + mouth</span><span class="ml panel r" style="left:24%;top:87.5%;font-size:34px;--rot:0deg;width:44%">building your own voice agent</span></div></figure></div>
+<aside class="notes">Quick recap, meme style. You walked in typing to ChatGPT, maybe talking to ChatGPT Voice. Now you know it&#x27;s just ears, a brain and a mouth. And the last level is building your own. That one&#x27;s your homework.</aside></section>
+<section class="slide title" data-n="47">
+<div class="title-wrap">
+  <div class="brand"><img src="/slides/voice-agent-101/assets/logos/studio1-logo-on-light.svg" alt="Studio1"></div>
+  <h1 class="big">A voice agent is just <span class="cc">ears, a brain and a mouth</span></h1>
+  <p class="sub">An LLM guesses the next word. Tools and a loop make it an agent. Ears and a mouth let it talk.</p>
+  <p class="meta">github.com/Arindam200/awesome-ai-apps</p>
+</div>
+<aside class="notes">So if you remember one thing from today: a voice agent is just ears, a brain and a mouth. The LLM guesses the next word. Tools, memory and a loop make it an agent. Ears and a mouth let you talk to it. And now you know how to build one, both ways.</aside></section>
+<section class="slide " data-n="48">
+<div class="idx"><span class="no">07</span><span>Keep building</span></div>
+<h1 class="nbh1">Free credits to keep building<img src="/slides/voice-agent-101/assets/logos/nebius-wordmark.svg" alt="Nebius"></h1>
+<p class="lede">the Nebius Builder Program: free to join, and students are welcome</p>
+<div class="body">
+<div class="split nb">
+  <div class="cards c2 credits">
+    <div class="card r hl"><b class="amt">$25</b><h3>Token Factory</h3><p>run open models, like Qwen3</p></div>
+    <div class="card r"><b class="amt">$25</b><h3>AI Cloud</h3><p>GPUs at spot prices, no card</p></div>
+    <div class="card r"><b class="amt">$25</b><h3>Tavily</h3><p>web search for your agents</p></div>
+    <div class="card r"><b class="amt">$50</b><h3>Toloka</h3><p>evaluate your model</p></div>
+  </div>
+  <div class="qr r"><img src="/slides/voice-agent-101/assets/img/qr-nebius-builders.svg" alt="QR code: dev.nebius.com/builders"><p>dev.nebius.com/builders</p></div>
+</div>
+<div class="partners r"><p>+ free Agentic AI course · $1 certification · Discord and office hours · partners across the stack:</p><img src="/slides/voice-agent-101/assets/img/nebius-partners.webp" alt="Partner logos: NVIDIA, LangChain, Toloka, Tavily, Cognition, Composio, Hugging Face, MiniMax, OpenHands, Prime Intellect, Reflection, Qwen"></div>
+</div>
+<p class="foot r">Sign up, verify your email, claim your credits. Partner offers: eligibility and terms apply.</p>
+<div class="sfoot"><img src="/slides/voice-agent-101/assets/logos/studio1-mark-gradient.svg" alt="">Studio1 · Voice Agent 101</div><aside class="notes">Before you go, one more thing. If you want to keep building, with open models and with tools like LangChain, Hugging Face or Tavily, Nebius has a Builder Program. It&#x27;s free to join, and students are welcome. You get 25 dollars of Token Factory credit, which is exactly what ran the Qwen3 brain in demo two. 25 dollars of AI Cloud credit for GPUs, no card needed. 25 dollars of Tavily credit to give your agents web search, and 50 dollars of Toloka credit to evaluate your model. There&#x27;s also a free hands-on Agentic AI course, a certification for one dollar, and a Discord with office hours. Scan the QR code, sign up, verify your email and claim your credits.</aside></section>
+<section class="slide thanks" data-n="49">
+<h1>Thank you!</h1>
+<p class="sub">Questions? And if this helped, subscribe for more like it</p>
+<div class="yt">
+  <img class="banner" src="/slides/voice-agent-101/assets/img/channel-banner.webp" alt="">
+  <div class="row">
+    <img class="avatar" src="/slides/voice-agent-101/assets/img/channel-avatar.webp" alt="">
+    <div class="who">
+      <div class="name">Arindam Majumder</div>
+      <div class="handle"><img src="/slides/voice-agent-101/assets/logos/youtube.svg" alt="">@Arindam_1729</div>
+      <div class="url">youtube.com/@Arindam_1729</div>
+    </div>
+    <div class="sub-btn">Subscribe</div>
+  </div>
+  <div class="nudge">
+    <span>it really helps!</span>
+    <svg viewBox="0 0 110 170" aria-hidden="true"><path d="M10 160 C 40 150, 78 110, 88 14" /><path d="M70 34 L 88 10 L 102 38" /></svg>
+  </div>
+</div>
+<aside class="notes">Thank you so much! I&#x27;m happy to take questions now. And if this was useful, my YouTube channel, @Arindam_1729, has more videos on building agents like this one.</aside></section>
+</div>
+<div class="chrome"><div class="bar"></div></div><div class="count"></div>
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const bar = document.querySelector('.bar'), count = document.querySelector('.count');
+  let i = 0, step = 0;
+  const fit = () => stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`;
+  addEventListener('resize', fit); fit();
+  const items = (s) => [...s.querySelectorAll('.r')];
+  // a video with data-stops plays one step at a time: it pauses at each stop, next plays on, back goes back a step
+  let vs = null;
+  function armSteps(v) {
+    const st = { v, stops: JSON.parse(v.dataset.stops), k: 0 };
+    const tick = () => {
+      if (vs !== st) return;
+      if (!v.paused && st.k < st.stops.length && v.currentTime >= st.stops[st.k]) { v.pause(); v.currentTime = st.stops[st.k]; st.k++; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    return st;
+  }
+  const stepping = () => vs && vs.v.closest('.slide') === slides[i];
+  function show(n, revealAll) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    vs = null;
+    document.querySelectorAll('video').forEach((v) => {
+      if (v.closest('.slide') !== slides[i]) { v.pause(); return; }
+      v.currentTime = 0;
+      if (v.dataset.stops) vs = armSteps(v);
+      v.play();
+    });
+    const its = items(slides[i]);
+    step = revealAll ? its.length : 0;
+    its.forEach((e, k) => e.classList.toggle('on', k < step));
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = String(i + 1).padStart(2, '0') + ' / ' + slides.length;
+    history.replaceState(null, '', location.search + '#' + (i + 1));
+  }
+  function next() {
+    if (stepping()) {
+      const { v, stops } = vs;
+      if (!v.paused && vs.k < stops.length) { v.pause(); v.currentTime = stops[vs.k]; vs.k++; return; }  // skip to the end of this step
+      if (v.paused && vs.k < stops.length) { v.play(); return; }  // play the next step
+    }
+    const its = items(slides[i]); if (step < its.length) its[step++].classList.add('on'); else show(i + 1);
+  }
+  function prev() {
+    if (stepping() && vs.k >= 1) {
+      const { v, stops } = vs;
+      if (!v.paused) { v.pause(); v.currentTime = stops[vs.k - 1]; return; }  // back to where it last stopped
+      if (vs.k > 1) { vs.k -= 1; v.currentTime = stops[vs.k - 1]; return; }  // back one step
+    }
+    if (step > 0) items(slides[i])[--step].classList.remove('on'); else if (i > 0) show(i - 1, true);
+  }
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else if (e.key === 'n') document.body.classList.toggle('shownotes');
+    else if (e.key === 'a') document.body.classList.toggle('all');
+    else if (e.key === 'c') document.body.classList.toggle('clean');
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+  });
+  addEventListener('click', (e) => { if (!e.target.closest('a')) next(); });
+  if (location.search.includes('all')) document.body.classList.add('all');
+  if (location.search.includes('clean')) document.body.classList.add('clean');
+  show((parseInt(location.hash.slice(1)) || 1) - 1, location.search.includes('all'));
+})();
+</script>
+</body></html>
