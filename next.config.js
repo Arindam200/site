@@ -48,6 +48,10 @@ const nextConfig = {
         source: "/slides/voice-agent-101",
         destination: "/slides/voice-agent-101/index.html",
       },
+      {
+        source: "/slides/mcp-events",
+        destination: "/slides/mcp-events/index.html",
+      },
     ];
   },
 };
