@@ -50,6 +50,13 @@ const projects: Project[] = [
     tags: ["Claude", "Dashboard"],
   },
   {
+    name: "harness-kit",
+    href: "https://github.com/Arindam200/harness-kit",
+    description:
+      "Take-home kit from my DevFest Nepal 2026 talk: A/B test your coding agent's harness by hand, then run Harness² on an open model.",
+    tags: ["Agents", "Harness²"],
+  },
+  {
     name: "gitpack",
     href: "https://github.com/Arindam200/gitpack",
     description:
