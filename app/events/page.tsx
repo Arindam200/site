@@ -21,6 +21,18 @@ interface Event {
 
 const events: Event[] = [
   {
+    id: "event-devfest-nepal-2026",
+    banner: "/devfest-nepal-2026.jpg",
+    title: "DevFest Nepal 2026",
+    talkTitle:
+      "Fix the Harness, Not the Model: Self-Improving Agents with Harness²",
+    talkDescription:
+      "Why the harness around a model (its prompts, tools, memory and skills) matters as much as the model, and how Harness² from Google Cloud AI Research improves it on its own with propose, probe and compose. With a demo and a take-home kit that runs the same loop on open models.",
+    place: "Kathmandu, Nepal",
+    date: "19th December, 2026",
+    link: "https://github.com/Arindam200/harness-kit",
+  },
+  {
     id: "event-gdg-kolkata-2026",
     banner: "/gdg-kolkata.png",
     title: "GDG Kolkata presents Build with AI: Be Future Ready",
