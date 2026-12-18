@@ -361,3 +361,9 @@ body.presenter .viewport{display:none}
 .mc p:not(.lbl){font-size:22px;line-height:1.38;color:var(--g700)}
 .me .qr img{width:250px;height:250px;padding:24px}
 .me .qr span{font:500 21px var(--mono);color:var(--g800)}
+
+/* v10 · end slide: one Linktree QR */
+.end .me-qr{gap:14px}
+.end .me-qr img{width:360px;height:360px;padding:30px}
+.end .me-qr b{margin-top:10px;font:500 34px var(--sans);color:var(--g900);letter-spacing:-.01em}
+.end .me-qr span{font:500 24px var(--mono);color:var(--g700)}
