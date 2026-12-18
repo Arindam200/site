@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fix the Harness, Not the Model · DevFest Nepal 2026</title>
-<meta name="claude:search" content="A 19-slide conference talk deck on Harness², a research framework that lets AI agents improve their own harness (prompts, tools, memory, skills) instead of the model weights. Click or use the arrow keys to step through slides, reveals and a recorded terminal demo that pauses after each beat. Clean white Google-style slides with a ring diagram, bar charts, flow diagrams and speaker notes; also called a presentation or slideshow.">
+<meta name="claude:search" content="An 18-slide conference talk deck on Harness², a research framework that lets AI agents improve their own harness (prompts, tools, memory, skills) instead of the model weights. Click or use the arrow keys to step through slides, reveals and a recorded terminal demo that pauses after each beat. Clean white Google-style slides with a ring diagram, bar charts, flow diagrams and speaker notes; also called a presentation or slideshow.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/slides/harness2/fonts/fonts.css">
 <link rel="stylesheet" href="/slides/harness2/style.css">
@@ -356,31 +356,8 @@ HARNESS2_JUDGE_API_KEY=…    <span class="cm"># the same key</span></pre>
     <p><span class="cue">[→]</span> <b>Four: it's not production-ready.</b> Three benchmarks, two agents, and your own tasks need an adapter. So treat it as a <b>method</b>, not a product. A method you can use on Monday.</p>
   </aside>
 </section>
-
-<!-- 14 · by hand -->
-<section class="slide" data-chap="By hand" data-t="15:35">
-  <h2>Do it by hand with the agent you use</h2>
-  <div class="flow mid">
-    <div class="r"><span class="ico blue"><svg><use href="#i-commit"/></svg></span><h3>Version it</h3><p>AGENTS.md, GEMINI.md, skills and scripts live in git.</p><code>git</code></div>
-    <div class="r"><span class="ico red"><svg><use href="#i-checklist"/></svg></span><h3>Keep a task set</h3><p>10–20 real tasks it got wrong, with what good looks like.</p><code>tasks/</code></div>
-    <div class="r"><span class="ico yellow"><svg><use href="#i-compare_arrows"/></svg></span><h3>Change one thing</h3><p>Run the same task on both versions, three times each.</p><code>ab.sh</code></div>
-    <div class="r"><span class="ico green"><svg><use href="#i-edit_note"/></svg></span><h3>Write the lesson</h3><p>Cue, lesson and evidence, where the next run reads it.</p><code>LESSONS.md</code></div>
-    <div class="r"><span class="ico blue"><svg><use href="#i-lock"/></svg></span><h3>Pin your rules</h3><p>Safety rules live outside anything an agent can edit.</p><code>read-only</code></div>
-  </div>
-  <p class="statement r">That’s propose, probe and compose by hand. The kit can hand the proposing and judging to open models.</p>
-  <aside class="notes">
-    <p>You don't need Harness² to use the idea. Here's the same loop by hand, with the agent you already use: Gemini CLI, Claude Code, Codex, OpenCode.</p>
-    <p><span class="cue">[→]</span> <b>Version it.</b> Your AGENTS.md, skills and scripts go in git, like code.</p>
-    <p><span class="cue">[→]</span> <b>Keep a task set.</b> Ten to twenty real tasks your agent got wrong.</p>
-    <p><span class="cue">[→]</span> <b>Change one thing, run both.</b> Old against new, three runs each, because agents are noisy. Read the transcripts.</p>
-    <p><span class="cue">[→]</span> <b>Write the lesson</b>, with the evidence, where the next run will read it.</p>
-    <p><span class="cue">[→]</span> <b>Pin your rules.</b> Safety rules go where no agent can edit them.</p>
-    <p><span class="cue">[→]</span> I made a small kit for the boring parts, and it can hand the proposing and judging to open models. Here it is.</p>
-  </aside>
-</section>
-
 <!-- 15 · the kit on open models -->
-<section class="slide" data-chap="The kit" data-t="16:45">
+<section class="slide" data-chap="The kit" data-t="16:00">
   <h2>An open model improved the harness: 0/3 → 2/3</h2>
   <p class="sub">The kit’s ledger example · agent GLM-5.3-Flash, editor GLM-5.3, judge Kimi K3.1 Pro · 3 runs a side</p>
   <div class="kloop">
@@ -411,16 +388,16 @@ HARNESS2_JUDGE_API_KEY=…    <span class="cm"># the same key</span></pre>
   </div>
   <p class="src">The domain edit, about filters that drop negative amounts, went 3/3. Agent cost from opencode stats, the rest at list prices. One small example, not proof that the edits generalize.</p>
   <aside class="notes">
-    <p>This is the kit's own example: the same ledger, with the refund the script quietly drops. Every model call goes to open models on <b>Nebius</b>.</p>
+    <p>You don't need Harness² to use this idea. I made a small kit that runs the same loop with the agent you already use, like Gemini CLI or Claude Code, and hands the proposing and judging to open models on <b>Nebius</b>. Here's its own example: the same ledger, with the refund the script quietly drops.</p>
     <p><span class="cue">[→]</span> <b>Base runs.</b> A small, fast model, GLM-5.3-Flash, did the task three times. Only one got it right. The other two trusted the script and wrote 105.25.</p>
-    <p><span class="cue">[→]</span> <b>Propose.</b> The kit gave those transcripts to GLM-5.3, and it wrote this rule: "A script that runs cleanly can still be wrong. Check its number a second way."</p>
-    <p><span class="cue">[→]</span> <b>Probe.</b> Old harness and new, side by side, three runs each. Kimi K3.1 Pro graded every run without knowing which harness made it. New rule: <b>two out of three</b>. Old harness, in that same batch: <b>zero</b>.</p>
+    <p><span class="cue">[→]</span> <b>Propose.</b> GLM-5.3 read those transcripts and wrote this rule: "A script that runs cleanly can still be wrong. Check its number a second way."</p>
+    <p><span class="cue">[→]</span> <b>Probe.</b> Old harness and new, side by side, three runs each, graded blind by Kimi K3.1 Pro. New rule: <b>two out of three</b>. Old harness, in that same batch: <b>zero</b>.</p>
     <p><span class="cue">[→]</span> So an open model read the failures and wrote the rule my harness was missing. The whole loop: <b>seven minutes, 38 cents</b>, one Nebius API key. Cheap enough to run every time you change your AGENTS.md.</p>
   </aside>
 </section>
 
 <!-- 16 · homework -->
-<section class="slide" data-chap="Homework" data-t="17:50">
+<section class="slide" data-chap="Homework" data-t="17:05">
   <h2>Your homework</h2>
   <div class="hw mid">
     <div class="hwrow r"><div><p class="when"><i class="dot blue"></i>Tonight · 10 minutes</p><h3>Run the keyless demo</h3><p>Then put your AGENTS.md or GEMINI.md and skills in git.</p></div>
@@ -450,7 +427,7 @@ harness2 --bench jb --k 1 --only-domains technical_writers \
 </section>
 
 <!-- 17 · Nebius AI Builder Program -->
-<section class="slide" data-chap="Free credits" data-t="18:30">
+<section class="slide" data-chap="Free credits" data-t="17:45">
   <img class="bp-logo" src="/slides/harness2/assets/nebius.svg" alt="Nebius">
   <h2>Run it tonight on free credits</h2>
   <p class="sub">The Nebius AI Builder Program: free to join, and students are welcome.</p>
@@ -474,7 +451,7 @@ harness2 --bench jb --k 1 --only-domains technical_writers \
 </section>
 
 <!-- 18 · thanks -->
-<section class="slide end" data-theme="end" data-chap="Questions" data-t="18:45">
+<section class="slide end" data-theme="end" data-chap="Questions" data-t="18:00">
   <p class="event"><span class="gdots"><i></i><i></i><i></i><i></i></span>DevFest Nepal 2026 · Kathmandu</p>
   <div class="l">
     <h1>Thank you</h1>
