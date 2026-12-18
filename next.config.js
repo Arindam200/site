@@ -52,6 +52,10 @@ const nextConfig = {
         source: "/slides/mcp-events",
         destination: "/slides/mcp-events/index.html",
       },
+      {
+        source: "/slides/harness2",
+        destination: "/slides/harness2/index.html",
+      },
     ];
   },
 };

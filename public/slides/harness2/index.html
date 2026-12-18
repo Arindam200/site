@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix the Harness, Not the Model · DevFest Nepal 2026</title>
+<meta name="claude:search" content="An 18-slide conference talk deck on Harness², a research framework that lets AI agents improve their own harness (prompts, tools, memory, skills) instead of the model weights. Click or use the arrow keys to step through slides, reveals and a recorded terminal demo that pauses after each beat. Clean white Google-style slides with a ring diagram, bar charts, flow diagrams and speaker notes; also called a presentation or slideshow.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/slides/harness2/fonts/fonts.css">
+<link rel="stylesheet" href="/slides/harness2/style.css">
+</head><body>
+<svg id="sprite" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#188038"/></marker>
+</defs>
+<symbol id="i-account_tree" viewBox="0 -960 960 960"><path d="M604-180v-65h-94q-24.75 0-42.37-17.63Q450-280.25 450-305v-350h-93v70q0 24.75-17.62 42.37Q321.75-525 297-525H140q-24.75 0-42.37-17.63Q80-560.25 80-585v-195q0-24.75 17.63-42.38Q115.25-840 140-840h157q24.75 0 42.38 17.62Q357-804.75 357-780v65h247v-65q0-24.75 17.63-42.38Q639.25-840 664-840h156q24.75 0 42.38 17.62Q880-804.75 880-780v195q0 24.75-17.62 42.37Q844.75-525 820-525H664q-24.75 0-42.37-17.63Q604-560.25 604-585v-70h-94v350h94v-70q0-24.75 17.63-42.38Q639.25-435 664-435h156q24.75 0 42.38 17.62Q880-399.75 880-375v195q0 24.75-17.62 42.37Q844.75-120 820-120H664q-24.75 0-42.37-17.63Q604-155.25 604-180ZM140-780v195-195Zm524 405v195-195Zm0-405v195-195Zm0 195h156v-195H664v195Zm0 405h156v-195H664v195ZM140-585h157v-195H140v195Z"/></symbol>
+<symbol id="i-autorenew" viewBox="0 -960 960 960"><path d="M220-478q0 20 2.5 39t7.5 36q3 12-1.5 24T213-362q-11 5-22.5 0T175-378q-8-25-11.5-49.5T160-478q0-131 94.5-225.5T480-798h43l-61-61q-8-8-8-19t8-19q8-8 19.5-8t19.5 8l109 108q9 9 9 21t-9 21L502-639q-8 8-20 8t-20-8q-8-8-8-20t8-20l59-59h-41q-107 0-183.5 76.5T220-478Zm520-1q0-20-2.5-39t-7.5-37q-4-12 .5-24t15.5-17q11-5 22 0t15 16q9 25 13 50t4 51q0 131-94.5 225.5T480-159h-45l61 61q8 8 8 19t-8 19q-8 8-19.5 8T457-60L348-168q-9-9-9-21t9-21l109-109q8-8 19.5-8t19.5 8q8 8 8 19.5t-8 19.5l-61 61h45q107 0 183.5-76.5T740-479Z"/></symbol>
+<symbol id="i-build" viewBox="0 -960 960 960"><path d="M354-370q-97.08 0-165.04-67.67Q121-505.33 121-602q0-20 3-37.5t11-36.5q3-8 9-12t12.81-6q6.81-2 14 0t13.19 8l113 113 92-86-118-118q-6.15-5.93-8.08-12.96Q261-797 263-804q2-7 6-12.25t12-8.75q19-8 36-11.5t36.85-3.5q99.23 0 168.69 69.42Q592-701.17 592-602q0 24-5 47t-13 46l221 221q27 26 26.5 63.5T793-161q-26 24-61.5 23.5T670-164L447-388q-23 8-46 13t-47 5Zm0-60q25 0 53-8t49-24l257 257q8 8 20 8t20-8q8-8 8-20t-8-20L500-498q16-21 24-49.5t8-54.5q0-75-55.5-127T350-782l102 104q9 9 8.5 21.5T451-635L318-510q-9.27 8-21.64 8-12.36 0-20.36-8l-98-97q3 77 54.67 127T354-430Zm117-58Z"/></symbol>
+<symbol id="i-checklist" viewBox="0 -960 960 960"><path d="m222-299 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-235q-9 9-21 9t-21-9L101-335q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm0-320 158-158q9-9 21-8.5t21.39 9.5q8.61 9 8.61 21t-9 21L243-555q-9 9-21 9t-21-9L101-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78Zm328 329q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Zm0-320q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h300q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H550Z"/></symbol>
+<symbol id="i-commit" viewBox="0 -960 960 960"><path d="M352.5-325.5Q298-371 284-440H120q-17 0-28.5-11.5T80-480q0-17 11.5-28.5T120-520h164q14-69 68.5-114.5T480-680q73 0 127.5 45.5T676-520h164q17 0 28.5 11.5T880-480q0 17-11.5 28.5T840-440H676q-14 69-68.5 114.5T480-280q-73 0-127.5-45.5ZM479.76-340Q538-340 579-380.76q41-40.77 41-99Q620-538 579.24-579q-40.77-41-99-41Q422-620 381-579.24q-41 40.77-41 99Q340-422 380.76-381q40.77 41 99 41Z"/></symbol>
+<symbol id="i-compare_arrows" viewBox="0 -960 960 960"><path d="M396-323H110q-13 0-21.5-8.5T80-353q0-13 8.5-21.5T110-383h286L296-483q-9-9-9-21t9-21q9-9 21-9t21 9l151 151q5 5 7 10t2 11q0 6-2 11t-7 10L338-181q-9 9-21 9t-21-9q-9-9-9-21t9-21l100-100Zm168-254 100 100q9 9 9 21t-9 21q-9 9-21 9t-21-9L471-586q-5-5-7-10t-2-11q0-6 2-11t7-10l151-151q9-9 21-9t21 9q9 9 9 21t-9 21L564-637h286q13 0 21.5 8.5T880-607q0 13-8.5 21.5T850-577H564Z"/></symbol>
+<symbol id="i-description" viewBox="0 -960 960 960"><path d="M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z"/></symbol>
+<symbol id="i-edit_note" viewBox="0 -960 960 960"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></symbol>
+<symbol id="i-extension" viewBox="0 -960 960 960"><path d="M180-180h560v-173q0-9 4.5-16t12.5-11l24-11q19-8 30.5-27t11.5-40q0-21.43-11.5-39.72Q800-516 781-525l-24-11q-8.13-3.75-12.57-10.88Q740-554 740-563v-177H564q-10.66 0-18.83-7-8.17-7-10.17-18.33L530-791q-5-27-24.67-45.5-19.68-18.5-45.91-18.5Q432-855 412-836.5T387-791l-5 25.67Q380-754 371.83-747q-8.17 7-18.83 7H181v110q55 20 89 66.78t34 105.5q0 59.72-34 107.22T180-287v107Zm11 60q-29 0-50-21t-21-51v-121q0-8 5-13t13-7q45-9 75.5-43.08T244-458q0-48.03-30-82.52Q184-575 139-583q-8-2-13-7t-5-13v-126q0-30 20.5-50.5T192-800h136q6.63-48.88 43.58-81.94Q408.53-915 458.74-915q49.26 0 86.45 33.06Q582.37-848.88 590-800h139q30 0 50.5 20.5T800-729v147q38 18 60.5 49.5T883-458q0 43-22.5 75T800-334v142q0 30-20.5 51T729-120H191Zm311-338Z"/></symbol>
+<symbol id="i-fact_check" viewBox="0 -960 960 960"><path d="M132-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h696q24 0 42 18t18 42v600q0 24-18 42t-42 18H132Zm0-60h696v-600H132v600Zm228-100q17 0 28.5-11.5T400-320q0-17-11.5-28.5T360-360H240q-17 0-28.5 11.5T200-320q0 17 11.5 28.5T240-280h120Zm222-193-29-29q-12-12-28-11.5T497-501q-11 12-11.5 28t11.5 28l64 64q9 9 21 9t21-9l149-149q12-12 12-28t-12-28q-12-12-28.5-12T695-586L582-473Zm-222 33q17 0 28.5-11.5T400-480q0-17-11.5-28.5T360-520H240q-17 0-28.5 11.5T200-480q0 17 11.5 28.5T240-440h120Zm0-160q17 0 28.5-11.5T400-640q0-17-11.5-28.5T360-680H240q-17 0-28.5 11.5T200-640q0 17 11.5 28.5T240-600h120ZM132-180v-600 600Z"/></symbol>
+<symbol id="i-folder_code" viewBox="0 -960 960 960"><path d="M140-220v-520 550-30Zm0 60q-24 0-42-18.5T80-220v-520q0-23 18-41.5t42-18.5h256q12.44 0 23.72 5t19.37 13.09L481-740h339q23 0 41.5 18.5T880-680v271q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-271H456l-60-60H140v520h265q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H140Zm440-30 66 66q9 9 9 21t-9.05 21q-9.06 9-21.5 9Q612-73 603-82l-87-87q-9-9-9-21t9-21l87-87q9.07-9 21.53-9 12.47 0 21.47 9 9 9 9 21t-9 21l-66 66Zm254 0-66-66q-9-9-9-21t9.05-21q9.06-9 21.5-9 12.45 0 21.45 9l87 87q9 9 9 21t-9 21l-87 87q-9.07 9-21.53 9Q777-73 768-82q-9-9-9-21t9-21l66-66Z"/></symbol>
+<symbol id="i-history" viewBox="0 -960 960 960"><path d="M477-120q-142 0-243.5-95.5T121-451q-1-12 7.5-21t21.5-9q12 0 20.5 8.5T181-451q11 115 95 193t201 78q127 0 215-89t88-216q0-124-89-209.5T477-780q-68 0-127.5 31T246-667h75q13 0 21.5 8.5T351-637q0 13-8.5 21.5T321-607H172q-13 0-21.5-8.5T142-637v-148q0-13 8.5-21.5T172-815q13 0 21.5 8.5T202-785v76q52-61 123.5-96T477-840q75 0 141 28t115.5 76.5Q783-687 811.5-622T840-482q0 75-28.5 141t-78 115Q684-177 618-148.5T477-120Zm34-374 115 113q9 9 9 21.5t-9 21.5q-9 9-21 9t-21-9L460-460q-5-5-7-10.5t-2-11.5v-171q0-13 8.5-21.5T481-683q13 0 21.5 8.5T511-653v159Z"/></symbol>
+<symbol id="i-link_off" viewBox="0 -960 960 960"><path d="m594-447-60-60h71q13 0 21.5 8.5T635-477q0 13-8.5 21.5T605-447h-11ZM836-78q-9 9-21.5 9T793-78L84-786q-9-9-9-21.5t9-21.5q9-9 21.5-9t21.5 9l709 709q9 9 9 21t-9 21ZM280-280q-83 0-141.5-58.5T80-480q0-72 44.5-127T238-676l56 56h-14q-58 0-99 41t-41 99q0 58 41 99t99 41h140q13 0 21.5 8.5T450-310q0 13-8.5 21.5T420-280H280Zm75-170q-13 0-21.5-8.5T325-480q0-13 8.5-21.5T355-510h49l60 60H355Zm366 139q-5-11-.5-23t15.5-17q38-17 61-50.5t23-75.5q0-58-41-99t-99-41H555q-13 0-21.5-8.5T525-647q0-13 8.5-21.5T555-677h125q83 0 141.5 58.5T880-477q0 59-32.5 106.5T763-297q-11 6-24 2t-18-16Z"/></symbol>
+<symbol id="i-lock" viewBox="0 -960 960 960"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Zm0-60h520v-434H220v434Zm314.5-162.03Q557-324.06 557-355q0-30-22.67-54.5t-54.5-24.5q-31.83 0-54.33 24.5t-22.5 55q0 30.5 22.67 52.5t54.5 22q31.83 0 54.33-22.03ZM350-634h260v-96q0-54.17-37.88-92.08-37.88-37.92-92-37.92T388-822.08q-38 37.91-38 92.08v96ZM220-140v-434 434Z"/></symbol>
+<symbol id="i-menu_book" viewBox="0 -960 960 960"><path d="M248-300q53.57 0 104.28 12.5Q403-275 452-250v-427q-45-30-97.62-46.5Q301.76-740 248-740q-38 0-74.5 9.5T100-707v434q31-14 70.5-20.5T248-300Zm264 50q50-25 98-37.5T712-300q38 0 78.5 6t69.5 16v-429q-34-17-71.82-25-37.82-8-76.18-8-54 0-104.5 16.5T512-677v427Zm-44.5 77.5Q461-174 456-178q-47-29-99.85-45-52.84-16-108.15-16-36.54 0-71.77 9T106-208q-23.1 11-44.55-3Q40-225 40-251v-463q0-15 7-27.5T68-761q42-20 87.39-29.5 45.4-9.5 92.61-9.5 63 0 122.5 17T482-731q51-35 109.5-52T712-800q46.87 0 91.93 9.5Q849-781 891-761q14 7 21.5 19.5T920-714v463q0 27.89-22.5 42.45Q875-194 853-208q-34-14-69.23-22.5Q748.54-239 712-239q-54.27 0-106.14 16Q554-207 508-178q-5 4-11.5 5.5T482-171q-8 0-14.5-1.5ZM276-489Zm284-119q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-640q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-610 700-610q-29 0-56 5.5T591-588q-14 5-22.5-.5T560-608Zm0 220q0-5.81 4.02-11.94 4.03-6.12 8.98-8.06 30-11 61.34-16.5 31.33-5.5 65.91-5.5 21.61 0 42.68 2.5T784-420q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-390 700-390q-29 0-56 5t-53 16q-14 5-22.5 0t-8.5-19Zm0-110q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-530q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-500 700-500q-29 0-56 5.5T591-478q-14 5-22.5-.5T560-498Z"/></symbol>
+<symbol id="i-money_off" viewBox="0 -960 960 960"><path d="M444-752v-58q0-13 8.5-21.5T474-840q13 0 21.5 8.5T504-810v57q35 4 64 22.5t49 47.5q8 11 5.5 23.5T609-639q-11 8-23.5 5.5T565-647q-15-23-39-35.5T475-695q-20 0-40 5.5T398-672q-10 8-21.5 5.5T357-679q-8-10-6-21.5t12-19.5q18-13 38.5-21t42.5-11ZM785-78 614-248q-22 21-50.5 31T504-205v55q0 13-8.5 21.5T474-120q-13 0-21.5-8.5T444-150v-56q-49-7-84-36t-54-72q-5-12 .5-23.5T324-354q12-5 24 .5t17 17.5q17 37 45.5 55t69.5 18q26 0 50.5-6.5T570-292L78-784q-9-9-9-21.5t9-21.5q9-9 21.5-9t21.5 9l707 707q9 9 9 21t-9 21q-9 9-21.5 9T785-78Z"/></symbol>
+<symbol id="i-payments" viewBox="0 -960 960 960"><path d="M540-420q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM220-280q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60h440q0-42 29-71t71-29v-200q-42 0-71-29t-29-71H320q0 42-29 71t-71 29v200q42 0 71 29t29 71Zm450 180H100q-24.75 0-42.37-17.63Q40-195.25 40-220v-430q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v430h670q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5ZM220-340v-400 400Z"/></symbol>
+<symbol id="i-play_arrow" viewBox="0 -960 960 960"><path d="M320-258v-450q0-14 9-22t21-8q4 0 8 1t8 3l354 226q7 5 10.5 11t3.5 14q0 8-3.5 14T720-458L366-232q-4 2-8 3t-8 1q-12 0-21-8t-9-22Zm60-225Zm0 171 269-171-269-171v342Z"/></symbol>
+<symbol id="i-rule" viewBox="0 -960 960 960"><path d="m687-271-90 90q-9 9-21 9t-21-9q-9-9-9-21t9-21l90-90-90-90q-9-9-9-21t9-21q9-9 21-9t21 9l90 90 90-90q9-9 21-9t21 9q9 9 9 21t-9 21l-90 90 90 90q9 9 9 21t-9 21q-9 9-21 9t-21-9l-90-90Zm-28-348 158-158q9-9 21-8.5t21 9.5q9 9 9 21t-9 21L680-555q-9 9-21 9t-21-9L538-655q-9-9-9-21t9-21q9-9 21-8.5t21 8.5l79 78ZM110-350h300q13 0 21.5 8.5T440-320q0 13-8.5 21.5T410-290H110q-13 0-21.5-8.5T80-320q0-13 8.5-21.5T110-350Zm0-320h300q13 0 21.5 8.5T440-640q0 13-8.5 21.5T410-610H110q-13 0-21.5-8.5T80-640q0-13 8.5-21.5T110-670Z"/></symbol>
+<symbol id="i-science" viewBox="0 -960 960 960"><path d="M172-120q-41.78 0-59.39-39T124-230l248-280v-270h-52q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h320q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5h-52v270l248 280q29 32 11.39 71T788-120H172Zm-12-60h640L528-488v-292h-96v292L160-180Zm318-300Z"/></symbol>
+<symbol id="i-shield" viewBox="0 -960 960 960"><path d="M470.12-85q-4.56-1-9.12-3-139-47-220-168.5t-81-266.61V-719q0-19.26 10.88-34.66Q181.75-769.07 199-776l260-97q11-4 21-4t21 4l260 97q17.25 6.93 28.13 22.34Q800-738.26 800-719v195.89Q800-378 719-256.5T499-88q-4.56 2-9.12 3T480-84q-5.32 0-9.88-1Zm9.88-58q115-38 187.5-143.5T740-523v-196l-260-98-260 98v196q0 131 72.5 236.5T480-143Zm0-337Z"/></symbol>
+<symbol id="i-smart_toy" viewBox="0 -960 960 960"><path d="M147-376q-45 0-76-31.21T40-483q0-44.58 31.21-75.79Q102.42-590 147-590v-123q0-24 18-42t42-18h166q0-45 31-76t76-31q45 0 76 31.21T587-773h166q24 0 42 18t18 42v123q45 0 76 31.21T920-483q0 44.58-31.21 75.79Q857.58-376 813-376v196q0 24-18 42t-42 18H207q-24 0-42-18t-18-42v-196Zm224.5-111.74q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74Zm274 0q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74ZM342-285h276q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H342q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM207-180h546v-533H207v533Zm273-267Z"/></symbol>
+<symbol id="i-terminal" viewBox="0 -960 960 960"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm0-60h680v-436H140v436Zm221-218-83-83q-9-9-8.5-21t9.5-21q9-9 21-9t21 9l104 104q9 9 9 21t-9 21L321-313q-9 9-21 9t-21-9q-9-9-9-21t9-21l82-83Zm159 150q-13 0-21.5-8.5T490-318q0-13 8.5-21.5T520-348h160q13 0 21.5 8.5T710-318q0 13-8.5 21.5T680-288H520Z"/></symbol>
+<symbol id="i-travel_explore" viewBox="0 -960 960 960"><path d="M80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q137 0 241.5 80T863-595q4 13-2 24.5T842-556q-12 3-22-4.5T806-580q-22-74-74-131.5T607-799v18q0 35-24 61t-59 26h-87v87q0 17-13.5 28T393-568h-83v88h80q13 0 21.5 8.5T420-450v95h-67L149-559q-5 20-7 39.5t-2 39.5q0 128 82.5 223.5T431-144q12 2 19.5 11.5T458-111q0 13-9 21t-22 6q-148-20-247.5-131.5T80-480Zm749 351L716-241q-21 15-45.5 23t-50.5 8q-71 0-120.5-49.5T450-380q0-71 49.5-120.5T620-550q71 0 120.5 49.5T790-380q0 26-8.5 50.5T759-283l112 112q9 9 9.5 21t-8.5 21q-9 9-21.5 9t-21.5-9ZM698-302q32-32 32-78t-32-78q-32-32-78-32t-78 32q-32 32-32 78t32 78q32 32 78 32t78-32Z"/></symbol>
+</svg>
+<div class="viewport"><main class="stage">
+<div class="foot"><span class="gdots"><i></i><i></i><i></i><i></i></span><span>Fix the harness, not the model</span><span class="pg"></span></div>
+
+<!-- 1 · cover -->
+<section class="slide cover" data-theme="cover" data-chap="Title" data-t="0:40">
+  <svg class="bg-art" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1258.2,548.6 A410,410 0 0 1 1370.1,278.3" fill="none" stroke="#4285F4" stroke-width="116"/><path d="M1386.3,262.1 A410,410 0 0 1 1656.6,150.2" fill="none" stroke="#4285F4" stroke-width="116"/><path d="M1679.4,150.2 A410,410 0 0 1 1949.7,262.1" fill="none" stroke="#4285F4" stroke-width="116"/><path d="M1965.9,278.3 A410,410 0 0 1 2077.8,548.6" fill="none" stroke="#4285F4" stroke-width="116"/><path d="M2077.8,571.4 A410,410 0 0 1 1965.9,841.7" fill="none" stroke="#EA4335" stroke-width="116"/><path d="M1949.7,857.9 A410,410 0 0 1 1679.4,969.8" fill="none" stroke="#EA4335" stroke-width="116"/><path d="M1656.6,969.8 A410,410 0 0 1 1386.3,857.9" fill="none" stroke="#FBBC04" stroke-width="116"/><path d="M1370.1,841.7 A410,410 0 0 1 1258.2,571.4" fill="none" stroke="#34A853" stroke-width="116"/><circle cx="1668" cy="560" r="318.0" fill="#F1F3F4"/><text x="1668" y="578" text-anchor="middle" font-size="54" font-weight="500" fill="#5F6368">Model</text></svg>
+  <p class="event"><span class="gdots"><i></i><i></i><i></i><i></i></span>DevFest Nepal 2026 · Kathmandu</p>
+  <h1>Fix the harness,<br>not the model</h1>
+  <p class="sub">Self-improving agents with Harness²</p>
+  <div class="speaker">
+    <img src="/slides/harness2/assets/arindam.webp" alt="Arindam Majumder">
+    <div><b>Arindam Majumder</b><span>Co-founder, Studio1 · @Arindam_1729</span></div>
+  </div>
+  <aside class="notes">
+    <p><b>Namaste, Kathmandu!</b> (Pause. Smile. Wait for the room.)</p>
+    <p>I'm Arindam. I co-founded Studio1. We do content and developer marketing for DevTools companies, so I spend most of my week building with agents and watching them fail.</p>
+    <p>Today: why the stuff <b>around</b> your model matters as much as the model, and a Google research project that improves that stuff on its own.</p>
+    <p>About 20 minutes, one short demo, then questions.</p>
+  </aside>
+</section>
+
+<!-- 2 · hook -->
+<section class="slide" data-chap="Quick question" data-t="1:30">
+  <h2>Your agent keeps failing a task.<br>What do you change?</h2>
+  <div class="options mid">
+    <div class="r"><span class="letter">A</span><h3>Use a bigger model</h3><p>Switch to the newest, largest model and pay more for every call.</p></div>
+    <div class="r"><span class="letter">B</span><h3>Fine-tune it</h3><p>Collect data, train, and host your own weights.</p></div>
+    <div class="r"><span class="letter on-c">C</span><h3>Fix what’s around it</h3><p>The prompt, tools, memory, skills and checks the model works inside.</p></div>
+  </div>
+  <p class="statement r">Most of us reach for A or B. This talk is about C.</p>
+  <aside class="notes">
+    <p><b>Show of hands.</b> Your agent keeps failing the same task. Who tries a bigger model? <span class="cue">[→ A]</span></p>
+    <p>Who fine-tunes? <span class="cue">[→ B]</span> Who goes and fixes the prompt, the tools, the memory? <span class="cue">[→ C]</span></p>
+    <p>A is one line of config, so most of us start there. B is expensive and slow.</p>
+    <p>But a lot of what makes an agent good isn't in the weights at all. <span class="cue">[→]</span> That's C, and that's this talk.</p>
+  </aside>
+</section>
+
+<!-- 3 · agent = model + harness -->
+<section class="slide" data-chap="The idea" data-t="2:40">
+  <h2>An agent is a model<br>plus a harness</h2>
+  <div class="ring-l">
+    <p class="lead r">The harness is everything around the model that lets it act. Harness² treats these eight parts as files it can edit.</p>
+    <p class="lead r">Written an <code>AGENTS.md</code>, a <code>GEMINI.md</code> or a skill? You’ve already built a harness by hand.</p>
+  </div>
+  <svg class="ringfig" viewBox="0 0 1080 720" role="img" aria-label="Eight harness components around the model: system prompt, guardrails, memory and skills (context); tool guidance and scripts (tools); subagents (delegation); plugins (middleware)"><path d="M565.0,136.1 A206,206 0 0 1 702.1,192.8" fill="none" stroke="#4285F4" stroke-width="74"/><path d="M709.2,199.9 A206,206 0 0 1 765.9,337.0" fill="none" stroke="#4285F4" stroke-width="74"/><path d="M765.9,347.0 A206,206 0 0 1 709.2,484.1" fill="none" stroke="#4285F4" stroke-width="74"/><path d="M702.1,491.2 A206,206 0 0 1 565.0,547.9" fill="none" stroke="#4285F4" stroke-width="74"/><path d="M555.0,547.9 A206,206 0 0 1 417.9,491.2" fill="none" stroke="#EA4335" stroke-width="74"/><path d="M410.8,484.1 A206,206 0 0 1 354.1,347.0" fill="none" stroke="#EA4335" stroke-width="74"/><path d="M354.1,337.0 A206,206 0 0 1 410.8,199.9" fill="none" stroke="#FBBC04" stroke-width="74"/><path d="M417.9,192.8 A206,206 0 0 1 555.0,136.1" fill="none" stroke="#34A853" stroke-width="74"/><circle cx="560" cy="342" r="147.0" fill="#F1F3F4"/><text x="560" y="348" text-anchor="middle" font-size="40" font-weight="500" fill="#3C4043">Model</text><text x="560" y="386" text-anchor="middle" font-size="22" fill="#80868B">weights frozen</text><use href="#i-description" x="682" y="24" width="44" height="44" fill="#1A73E8"/><text x="738" y="57" font-size="30" font-weight="500" fill="#3C4043">System prompt</text><use href="#i-shield" x="856" y="198" width="44" height="44" fill="#1A73E8"/><text x="912" y="231" font-size="30" font-weight="500" fill="#3C4043">Guardrails</text><use href="#i-history" x="856" y="442" width="44" height="44" fill="#1A73E8"/><text x="912" y="475" font-size="30" font-weight="500" fill="#3C4043">Memory</text><use href="#i-menu_book" x="682" y="616" width="44" height="44" fill="#1A73E8"/><text x="738" y="649" font-size="30" font-weight="500" fill="#3C4043">Skills</text><use href="#i-build" x="394" y="616" width="44" height="44" fill="#C5221F"/><text x="382" y="649" text-anchor="end" font-size="30" font-weight="500" fill="#3C4043">Tool guidance</text><use href="#i-terminal" x="220" y="442" width="44" height="44" fill="#C5221F"/><text x="208" y="475" text-anchor="end" font-size="30" font-weight="500" fill="#3C4043">Scripts</text><use href="#i-account_tree" x="220" y="198" width="44" height="44" fill="#B06000"/><text x="208" y="231" text-anchor="end" font-size="30" font-weight="500" fill="#3C4043">Subagents</text><use href="#i-extension" x="394" y="24" width="44" height="44" fill="#188038"/><text x="382" y="57" text-anchor="end" font-size="30" font-weight="500" fill="#3C4043">Plugins</text><circle cx="246" cy="694" r="8" fill="#4285F4"/><text x="264" y="702" font-size="23" fill="#5F6368">Context</text><circle cx="402" cy="694" r="8" fill="#EA4335"/><text x="420" y="702" font-size="23" fill="#5F6368">Tools</text><circle cx="532" cy="694" r="8" fill="#FBBC04"/><text x="550" y="702" font-size="23" fill="#5F6368">Delegation</text><circle cx="725" cy="694" r="8" fill="#34A853"/><text x="743" y="702" font-size="23" fill="#5F6368">Middleware</text></svg>
+  <aside class="notes">
+    <p>One idea for today: <b>an agent is a model plus a harness</b>.</p>
+    <p>New to the word? The <b>harness</b> is everything around the model that lets it act. These are the eight parts Harness² can edit: system prompt, guardrails, memory, skills, tool guidance, scripts, subagents and plugins. <span class="cue">[→]</span></p>
+    <p>Think of them as <b>four pillars</b>, the paper's grouping. <b>Context</b>: what the model sees, and when. <b>Tools</b>: what it can call, and how. <b>Delegation</b>: when it hands work to a subagent. <b>Middleware</b>: hooks on every tool call, outside the model's say. <b>Harnessing</b> just means making that system better.</p>
+    <p><span class="cue">[→]</span> If you've written an AGENTS.md, a GEMINI.md, a CLAUDE.md or a skill folder, you've already built a harness. By hand.</p>
+  </aside>
+</section>
+
+<!-- 4 · a harness is a folder -->
+<section class="slide" data-chap="On disk" data-t="3:25">
+  <h2>In Harness², a harness is a folder</h2>
+  <p class="sub">The real folder from my demo run. The editor changes these files, never the model.</p>
+  <div class="tree mid">
+    <div class="trow th"><span>File</span><span>Part</span><span>In the tools you already use</span></div>
+    <div class="trow"><code>systemprompt.md</code><span><i class="dot blue"></i>System prompt</span><span>AGENTS.md, GEMINI.md</span></div>
+    <div class="trow"><code>guardrails.md</code><span><i class="dot blue"></i>Guardrails</span><span>Rules and permissions</span></div>
+    <div class="trow"><code>LongTermMEMORY.md</code><span><i class="dot blue"></i>Memory</span><span>Memory files</span></div>
+    <div class="trow"><code>skills/</code><span><i class="dot blue"></i>Skills</span><span>Skill folders</span></div>
+    <div class="trow"><code>tool_descriptions/</code><span><i class="dot red"></i>Tool guidance</span><span>Tool and MCP descriptions</span></div>
+    <div class="trow hl"><code>scripts/summarize.py</code><span><i class="dot red"></i>Scripts</span><span>Scripts the agent runs<em>edited in the demo</em></span></div>
+    <div class="trow"><code>sub_agents/</code><span><i class="dot yellow"></i>Subagents</span><span>Subagent definitions</span></div>
+    <div class="trow"><code>plugin/</code><span><i class="dot green"></i>Plugins</span><span>Hooks and extensions</span></div>
+  </div>
+  <p class="statement r">If it’s a file, you can version it, diff it and test it.</p>
+  <aside class="notes">
+    <p>Here's what that looks like on disk. This is the <b>actual folder</b> from my demo run: eight parts, each one a plain file or folder.</p>
+    <p>You already have most of these. AGENTS.md or GEMINI.md is your system prompt. Skill folders, hooks, MCP tool descriptions, helper scripts.</p>
+    <p>The highlighted one, <b>scripts/summarize.py</b>, is the file you'll watch Harness² fix in the demo.</p>
+    <p><span class="cue">[→]</span> And if it's a file, you can <b>version it, diff it and test it</b>. Hold on to that. It's your homework.</p>
+  </aside>
+</section>
+
+<!-- 5 · the problem -->
+<section class="slide" data-chap="The problem" data-t="4:20">
+  <h2>One harness for every task</h2>
+  <p class="sub">Your coding agent ships one harness, written before anyone saw your task.</p>
+  <div class="cols3 mid big">
+    <div class="col r"><span class="ico blue"><svg><use href="#i-travel_explore"/></svg></span><h3>Unseen tasks</h3><p>In the open world, agents meet tasks nobody planned for when the harness was written.</p></div>
+    <div class="col r"><span class="ico red"><svg><use href="#i-rule"/></svg></span><h3>No answer key</h3><p>Real work has no checker that tells you which harness edit actually helped.</p></div>
+    <div class="col r"><span class="ico yellow"><svg><use href="#i-link_off"/></svg></span><h3>Tuning doesn’t travel</h3><p>A harness tuned for one task rarely carries over to the next one.</p></div>
+  </div>
+  <p class="statement r">Can an agent improve its own harness while it works, with no retraining and no labels?</p>
+  <aside class="notes">
+    <p>Here's the flaw. Claude Code, Codex, Gemini CLI: each ships <b>one harness for every task</b>. Same system prompt, same tools, whether you're fixing a bug or reviewing a contract.</p>
+    <p>So we patch it by hand, with AGENTS.md files and skills. And hand-tuning breaks down for three reasons.</p>
+    <p><span class="cue">[→]</span> <b>Unseen tasks.</b> Agents meet work nobody planned for.</p>
+    <p><span class="cue">[→]</span> <b>No answer key.</b> Real work has no unit test that says "this prompt edit helped".</p>
+    <p><span class="cue">[→]</span> <b>It doesn't travel.</b> What you tuned for one task rarely helps the next.</p>
+    <p><span class="cue">[→]</span> So the research question: can the agent improve its harness while it works, with no retraining and no labels?</p>
+  </aside>
+</section>
+
+<!-- 6 · Harness² two loops -->
+<section class="slide" data-chap="Harness²" data-t="5:35">
+  <h2>Harness²: the agent improves its own harness</h2>
+  <p class="sub">From Google Cloud AI Research. Paper on arXiv in October 2026, code under Apache 2.0, works with OpenCode and Codex.</p>
+  <svg class="loops mid r" viewBox="0 0 1664 300" role="img" aria-label="Three tasks in a row; each runs its own propose, probe, compose loop, and a green arrow carries the adopted harness and lessons from each task to the next"><rect x="0" y="16" width="440" height="196" rx="24" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/><text x="36" y="98" font-size="40" font-weight="500" fill="#202124">Task 1</text><text x="36" y="148" font-size="25" fill="#5F6368">propose → probe → compose</text><use href="#i-autorenew" x="322" y="46" width="88" height="88" fill="#1A73E8"/><rect x="612" y="16" width="440" height="196" rx="24" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/><text x="648" y="98" font-size="40" font-weight="500" fill="#202124">Task 2</text><text x="648" y="148" font-size="25" fill="#5F6368">propose → probe → compose</text><use href="#i-autorenew" x="934" y="46" width="88" height="88" fill="#1A73E8"/><rect x="1224" y="16" width="440" height="196" rx="24" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/><text x="1260" y="98" font-size="40" font-weight="500" fill="#202124">Task 3</text><text x="1260" y="148" font-size="25" fill="#5F6368">propose → probe → compose</text><use href="#i-autorenew" x="1546" y="46" width="88" height="88" fill="#1A73E8"/><path d="M220.0,212 V262 Q220.0,278 236.0,278 H816.0 Q832.0,278 832.0,262 V222" fill="none" stroke="#34A853" stroke-width="5" marker-end="url(#ahg)"/><text x="526.0" y="262" text-anchor="middle" font-size="22" font-weight="500" fill="#188038">harness + lessons</text><path d="M832.0,212 V262 Q832.0,278 848.0,278 H1428.0 Q1444.0,278 1444.0,262 V222" fill="none" stroke="#34A853" stroke-width="5" marker-end="url(#ahg)"/><text x="1138.0" y="262" text-anchor="middle" font-size="22" font-weight="500" fill="#188038">harness + lessons</text><path d="M1444.0,212 V262 Q1444.0,278 1460.0,278 H1660" fill="none" stroke="#34A853" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+  <div class="cols2 levels">
+    <div class="r"><h3><span class="dot blue"></span>Level 1 · within a task</h3><p>Propose edits, test them on the same task, keep a better harness. The budget <b>k</b> sets how many rounds.</p></div>
+    <div class="r"><h3><span class="dot green"></span>Level 2 · across tasks</h3><p>Save the adopted harness and lessons backed by evidence, so the next task starts smarter.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Harness² comes from <b>Google Cloud AI Research</b>. The paper went on arXiv in October, and the code is Apache 2.0. It wraps coding agents you may already use: OpenCode and Codex.</p>
+    <p><span class="cue">[→ diagram]</span> Picture a stream of tasks. Each task gets its own improvement loop, and what it learns is passed on to the next.</p>
+    <p><span class="cue">[→]</span> <b>Level 1, within a task:</b> propose edits, test them on the same task, keep a better harness. <b>k</b> is the budget, meaning how many rounds you allow.</p>
+    <p><span class="cue">[→]</span> <b>Level 2, across tasks:</b> save the harness it adopted and the lessons, with evidence, so the next task starts smarter. Level 1 improves the work. Level 2 improves <i>how</i> it improves. That's the "squared".</p>
+  </aside>
+</section>
+
+<!-- 7 · Propose Probe Compose -->
+<section class="slide" data-chap="One step" data-t="7:10">
+  <h2>One step: propose, probe, compose</h2>
+  <svg class="ppc mid r" viewBox="0 0 1664 560" role="img" aria-label="A reference run feeds a harness editor that proposes an invariant edit and a domain edit; each is probed by running the same task with the same frozen model; the composer compares the runs with the reference and produces a refined harness"><text x="0" y="50" font-size="34" font-weight="500" fill="#202124">Reference</text><text x="0" y="92" font-size="22" fill="#5F6368">the current harness</text><circle cx="360" cy="40" r="20" fill="#1A73E8"/><text x="360" y="48" text-anchor="middle" font-size="22" font-weight="500" fill="#fff">1</text><text x="392" y="50" font-size="34" font-weight="500" fill="#202124">Propose</text><text x="340" y="92" font-size="22" fill="#5F6368">an editor agent writes two edits</text><circle cx="810" cy="40" r="20" fill="#EA4335"/><text x="810" y="48" text-anchor="middle" font-size="22" font-weight="500" fill="#fff">2</text><text x="842" y="50" font-size="34" font-weight="500" fill="#202124">Probe</text><text x="790" y="92" font-size="22" fill="#5F6368">same task, same frozen model</text><circle cx="1260" cy="40" r="20" fill="#34A853"/><text x="1260" y="48" text-anchor="middle" font-size="22" font-weight="500" fill="#fff">3</text><text x="1292" y="50" font-size="34" font-weight="500" fill="#202124">Compose</text><text x="1240" y="92" font-size="22" fill="#5F6368">compare the runs</text><rect x="0" y="222" width="250" height="126" rx="20" fill="#F1F3F4"/><text x="125.0" y="281.0" text-anchor="middle" font-size="29" font-weight="500" fill="#202124">Reference run</text><text x="125.0" y="315.0" text-anchor="middle" font-size="21" fill="#5F6368">current harness</text><rect x="340" y="140" width="360" height="126" rx="20" fill="#4285F4"/><text x="520.0" y="199.0" text-anchor="middle" font-size="29" font-weight="500" fill="#fff">Invariant edit</text><text x="520.0" y="233.0" text-anchor="middle" font-size="21" fill="rgba(255,255,255,.88)">general, helps anywhere</text><rect x="340" y="304" width="360" height="126" rx="20" fill="#FBBC04"/><text x="520.0" y="363.0" text-anchor="middle" font-size="29" font-weight="500" fill="#202124">Domain edit</text><text x="520.0" y="397.0" text-anchor="middle" font-size="21" fill="#5F6368">specific to this task</text><rect x="790" y="140" width="360" height="126" rx="20" fill="#fff" stroke="#4285F4" stroke-width="3"/><text x="970.0" y="199.0" text-anchor="middle" font-size="29" font-weight="500" fill="#202124">Run with invariant edit</text><text x="970.0" y="233.0" text-anchor="middle" font-size="21" fill="#5F6368">trajectory + output</text><rect x="790" y="304" width="360" height="126" rx="20" fill="#fff" stroke="#FBBC04" stroke-width="3"/><text x="970.0" y="363.0" text-anchor="middle" font-size="29" font-weight="500" fill="#202124">Run with domain edit</text><text x="970.0" y="397.0" text-anchor="middle" font-size="21" fill="#5F6368">trajectory + output</text><rect x="1240" y="210" width="424" height="150" rx="20" fill="#34A853"/><text x="1452.0" y="281.0" text-anchor="middle" font-size="29" font-weight="500" fill="#fff">Refined harness</text><text x="1452.0" y="315.0" text-anchor="middle" font-size="21" fill="rgba(255,255,255,.88)">merge · revise · adopt · reject</text><path d="M250,285 H285 Q295,285 295,275 V213 Q295,203 305,203 H332" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M285,285 Q295,285 295,295 V357 Q295,367 305,367 H332" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M700,203 H782" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M700,367 H782" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M1150,203 H1180 Q1195,203 1195,218 V262 Q1195,270 1205,270 H1232" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M1150,367 H1180 Q1195,367 1195,352 V310 Q1195,300 1205,300 H1232" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M125,348 V488 Q125,500 137,500 H1440 Q1452,500 1452,488 V368" fill="none" stroke="#80868B" stroke-width="2.5" stroke-dasharray="9 9" marker-end="url(#ah)"/><text x="790" y="540" text-anchor="middle" font-size="22" fill="#5F6368">The reference run is part of the comparison</text></svg>
+  <p class="statement r">No answer key needed. The evidence is how the runs behaved differently.</p>
+  <aside class="notes">
+    <p>Here's one step. <span class="cue">[→ diagram]</span></p>
+    <p>Start with a <b>reference run</b>: the task, the current harness.</p>
+    <p><b>Propose.</b> A harness editor, which is another agent, writes two kinds of edits. An <b>invariant</b> edit is a general fix that should help anywhere. A <b>domain</b> edit is specific to this kind of task.</p>
+    <p><b>Probe.</b> Run the same task again with each edited harness. Same model. Now you have three runs of one task.</p>
+    <p><b>Compose.</b> Compare how those runs behaved against each other, not against an answer key. Then merge, revise, adopt or reject.</p>
+    <p><span class="cue">[→]</span> That's the trick: <b>the evidence is the difference between runs.</b></p>
+  </aside>
+</section>
+
+<!-- 8 · real example -->
+<section class="slide" data-chap="An example" data-t="8:00">
+  <h2>What an edit looks like</h2>
+  <p class="sub">One task from the paper’s JobBench case study · Gemini 3.5 Flash with OpenCode</p>
+  <div class="ex mid">
+    <div class="ex-r">
+      <div class="edit r"><span class="ico blue"><svg><use href="#i-fact_check"/></svg></span><div><p class="lbl c-blue">Invariant edit</p><h3>A process guardrail</h3><p>Inventory every input, trace each figure back to its source, then run a verification script on the files it produced.</p></div></div>
+      <div class="edit r"><span class="ico yellow"><svg><use href="#i-menu_book"/></svg></span><div><p class="lbl c-yellow">Domain edit</p><h3>A reconciliation skill</h3><p>For schedule, venue, labor and budget files, plus tool guidance for number formats.</p></div></div>
+    </div>
+    <div class="vbars r">
+      <div class="vplot"><div class="vb"><b style="color:var(--g700)">43.1</b><i style="height:43.1%;background:var(--g300)"></i></div><div class="vb"><b class="c-green">77.8</b><i style="height:77.8%;background:var(--green)"></i></div></div>
+      <div class="vlab"><span>Before</span><span>After the edits</span></div>
+      <p class="ex-note">Same frozen model.<br>The composer kept all four edits.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>What does an edit actually look like? This is one task from the paper's JobBench case study. JobBench is professional office work.</p>
+    <p><span class="cue">[→]</span> The <b>invariant</b> edit is a process guardrail: list every input, trace every number to its source, then run a script that re-opens the files it produced and checks them.</p>
+    <p><span class="cue">[→]</span> The <b>domain</b> edit is a reconciliation skill for schedule, venue, labor and budget files, plus guidance on number formats.</p>
+    <p><span class="cue">[→]</span> The composer kept all four edits. Score: <b>43.1 to 77.8</b>, with the same frozen model.</p>
+    <p>That's one task, not an average. The averages come in a minute.</p>
+  </aside>
+</section>
+
+<!-- 9 · demo -->
+<section class="slide" data-chap="Demo" data-t="10:20">
+  <h2>Demo: one step on a toy ledger</h2>
+  <div class="demo">
+    <div class="term"><div class="tb"><i></i><i></i><i></i><span>harness2-demo</span></div>
+      <video data-src="/slides/harness2/assets/demo.mp4" data-stops="9.5,16.5,21.9,26.7,37.3,43.1" muted playsinline preload="auto"></video></div>
+    <div class="side">
+      <ol class="steps beats">
+        <li><b>Run</b><span>2 ledger tasks, k = 1</span></li>
+        <li><b>Base answer</b><span>105.25, should be 85.15</span></li>
+        <li><b>Propose</b><span>drop the “&gt; 0” filter</span></li>
+        <li><b>Probe + compose</b><span>both edits give 85.15</span></li>
+        <li><b>Reflect</b><span>a lesson for task 2</span></li>
+        <li><b>Cost</b><span>8 runs for 2 tasks</span></li>
+      </ol>
+      <p class="cap">Recorded run of harness2-demo. Scripted editor, real Python runs, no API keys.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Let me show the loop for real. This is <b>harness2-demo</b> from the repo, recorded on my laptop this week. Same folder you just saw. It needs no API keys: the editor is <b>scripted</b>, but the runs, files and library are the real pipeline.</p>
+    <p><span class="cue">[→ beat 1]</span> Two small ledger tasks, one Propose–Probe–Compose step each, k = 1.</p>
+    <p><span class="cue">[→ beat 2]</span> The ledger: 100.25, minus 20.10, plus 5. The right answer is <b>85.15</b>. The base harness says <b>105.25</b> because its script quietly drops negative numbers. That's a harness bug, not a model bug.</p>
+    <p><span class="cue">[→ beat 3]</span> Propose: the edit removes <b>"if amount &gt; 0"</b>. A file changed, not a weight.</p>
+    <p><span class="cue">[→ beat 4]</span> Probe and compose: base 105.25, both candidates 85.15, and the final adopts the fix.</p>
+    <p><span class="cue">[→ beat 5]</span> Reflect: a lesson with a cue goes into the library. The second task starts with <b>one entry already there</b>. That's Level 2.</p>
+    <p><span class="cue">[→ beat 6]</span> Cost: <b>8 executions for 2 tasks</b>. Remember that number.</p>
+    <p style="color:#80868B;font-size:19px">→ plays the next beat (or skips to its end). R replays a beat. After beat 6, → goes to the next slide.</p>
+  </aside>
+</section>
+
+<!-- 10 · results -->
+<section class="slide" data-chap="Results" data-t="11:25">
+  <h2>One step improves all three benchmarks</h2>
+  <div class="chart mid">
+    <div class="grp r"><div class="gl"><b>WorkBuddy-Bench</b><span>Office, web and code · GLM-5, an open model</span></div>
+      <div class="gb"><div class="brow"><i class="base" style="width:64.2%">Base harness</i><span>64.2</span></div><div class="brow"><i class="h2" style="width:75.7%">Harness², one step</i><span>75.7</span></div></div>
+      <div class="gd">+11.5</div></div>
+    <div class="grp r"><div class="gl"><b>JobBench</b><span>Professional work · Gemini 3.5 Flash</span></div>
+      <div class="gb"><div class="brow"><i class="base" style="width:31.5%"></i><span>31.5</span></div><div class="brow"><i class="h2" style="width:36.0%"></i><span>36.0</span></div></div>
+      <div class="gd">+4.5</div></div>
+    <div class="grp r"><div class="gl"><b>LAB</b><span>Legal work, partial pass rate · GLM-5</span></div>
+      <div class="gb"><div class="brow"><i class="base" style="width:59.6%"></i><span>59.6%</span></div><div class="brow"><i class="h2" style="width:71.4%"></i><span>71.4%</span></div></div>
+      <div class="gd">+11.8</div></div>
+  </div>
+  <p class="statement r" style="font-size:34px">More budget helps: at k = 5, Gemini 3.5 Flash’s gain grows from +5.1 to +8.4 on WorkBuddy-Bench and from +4.5 to +7.5 on JobBench.</p>
+  <p class="src">The authors’ numbers (arXiv 2610.14224, Tables 1–2), OpenCode executor, scale 0–100. LLM judges grade all three benchmarks.</p>
+  <aside class="notes">
+    <p>The averages, all with <b>one step</b>. Grey is the base harness, blue is after one Harness² step.</p>
+    <p><span class="cue">[→]</span> <b>WorkBuddy-Bench</b>, which covers office, web and code tasks: GLM-5 goes from 64.2 to 75.7. Plus 11.5.</p>
+    <p><span class="cue">[→]</span> <b>JobBench</b>: Gemini 3.5 Flash goes from 31.5 to 36.</p>
+    <p><span class="cue">[→]</span> <b>LAB</b>, legal work: the partial pass rate goes from 59.6 to 71.4 percent.</p>
+    <p><span class="cue">[→]</span> A bigger budget helps. At k = 5, Gemini's gain grows from 5.1 to 8.4 on WorkBuddy and from 4.5 to 7.5 on JobBench. It also beat ReasoningBank, Harness Scaling and Meta-Harness on the same setup.</p>
+    <p>These are the authors' numbers, graded by LLM judges. And notice who gained most: <b>GLM-5, an open-weights model</b>, on two of the three. Which brings me to how you'd run this yourself.</p>
+  </aside>
+</section>
+
+<!-- 11 · open models -->
+<section class="slide" data-chap="Open models" data-t="12:20">
+  <h2>Run it on open models</h2>
+  <p class="sub">Every role in the loop is a model ID you choose. Here’s my setup on Nebius Token Factory.</p>
+  <div class="omodel mid">
+    <div class="roles">
+      <div class="role r"><p class="when"><i class="dot g"></i>Executor</p><h3>Does the task inside the harness</h3></div>
+      <div class="role r"><p class="when"><i class="dot blue"></i>Editor</p><h3>Proposes, then composes, the edits</h3></div>
+      <div class="role r"><p class="when"><i class="dot red"></i>Judge</p><h3>Grades benchmark runs only</h3></div>
+    </div>
+    <pre class="envfile r"><span class="cm"># .env · Harness² on Nebius Token Factory</span>
+HARNESS2_SOLVER_MODEL=<b>nebius/zai-org/GLM-5.3</b>
+HARNESS2_IMPROVER_MODEL=<b>nebius/zai-org/GLM-5.3</b>
+HARNESS2_JUDGE_MODEL=<b>moonshotai/Kimi-K3.1-Pro</b>
+HARNESS2_JUDGE_BASE_URL=https://api.tokenfactory.nebius.com/v1/
+NEBIUS_API_KEY=…            <span class="cm"># one key for all three</span>
+HARNESS2_JUDGE_API_KEY=…    <span class="cm"># the same key</span></pre>
+  </div>
+  <div class="runstats r">
+    <div><b>One API key</b><span>for the executor, the editor and the judge</span></div>
+    <div><b>OpenAI-compatible</b><span>the kit’s propose.py and judge.py use it too</span></div>
+    <div class="nb"><b class="nbmark"><img src="/slides/harness2/assets/nebius.svg" alt="Nebius"><em>Token Factory</em></b><span>nebius.com/token-factory</span></div>
+  </div>
+  <p class="src">Settings from the repo’s docs/SETUP.md; the executor and editor take any OpenCode provider/model. Set up and run end to end on JobBench and LAB, 16–17 Dec 2026.</p>
+  <aside class="notes">
+    <p>So how do you run this yourself? Remember who gained most: an open-weights model. You don't need a closed frontier model for this loop.</p>
+    <p>Every role in Harness² is just a model ID. <span class="cue">[→]</span> The <b>executor</b> does the task inside the harness.</p>
+    <p><span class="cue">[→]</span> The <b>editor</b> proposes the invariant and domain edits and composes the result. That's the model that improves your harness.</p>
+    <p><span class="cue">[→]</span> The <b>judge</b> only grades benchmark runs. On your own tasks you read the transcripts yourself.</p>
+    <p><span class="cue">[→]</span> I set all three up on <b>Nebius Token Factory</b>: GLM-5.3 does the work and edits the harness, Kimi K3.1 Pro judges. That's the whole config: a few lines of .env.</p>
+    <p><span class="cue">[→]</span> <b>One API key</b>, and it's OpenAI-compatible, so the small kit I'll show you in a few minutes runs on the same key.</p>
+  </aside>
+</section>
+
+<!-- 12 · cost -->
+<section class="slide" data-chap="The cost" data-t="13:10">
+  <h2>The catch: each step runs your task 4 times</h2>
+  <p class="sub">Plus 3 editor jobs. Run k steps and you pay for all of it k times.</p>
+  <div class="lanes mid r">
+    <span class="ph" style="grid-column:2">Start</span>
+    <span class="ph" style="grid-column:3/5">Propose</span>
+    <span class="ph" style="grid-column:5/7">Probe</span>
+    <span class="ph" style="grid-column:7/9">Compose</span>
+    <p class="ln" style="grid-row:2"><svg><use href="#i-play_arrow"/></svg><span><b>Your agent</b>4 task runs</span></p>
+    <div class="st base" style="grid-row:2;grid-column:2"><b>Base run</b>today's harness</div>
+    <div class="st pb" style="grid-row:2;grid-column:5"><b>Try edit 1</b>same task again</div>
+    <div class="st py" style="grid-row:2;grid-column:6"><b>Try edit 2</b>same task again</div>
+    <div class="st fin" style="grid-row:2;grid-column:8"><b>Final run</b>the new harness</div>
+    <p class="ln ed" style="grid-row:3"><svg><use href="#i-smart_toy"/></svg><span><b>The editor</b>3 jobs</span></p>
+    <div class="st e1" style="grid-row:3;grid-column:3"><b>Edit 1</b>a general rule</div>
+    <div class="st e2" style="grid-row:3;grid-column:4"><b>Edit 2</b>task-specific</div>
+    <div class="st e3" style="grid-row:3;grid-column:7"><b>Combine</b>keep what helped</div>
+  </div>
+  <div class="cols2 cost-notes">
+    <div class="r"><h3>Pick the editor yourself</h3><p>The paper's editor was Claude Opus 4.8. Leave it unset and Harness² reuses your agent's model.</p></div>
+    <div class="r"><h3>Start with one task</h3><p>There's no spending limit yet. Run <code>--dry-run</code>, then <code>--max-tasks 1</code>.</p></div>
+  </div>
+  <p class="src">Counts from the code (harness2/core/ledger.py). k is the paper's budget: how many steps you run.</p>
+  <aside class="notes">
+    <p>Now the bill. The paper doesn't give dollar figures, so I read the code.</p>
+    <p><span class="cue">[→ timeline]</span> Here's one step, in order. Your agent runs the task once with today's harness. The editor writes two edits: a general rule, and one for this kind of task. The agent runs the task again with each edit. The editor combines what helped. Then the agent runs it one last time with the new harness.</p>
+    <p>So every step is <b>four task runs and three editor jobs</b>. Run k steps and you pay that k times. The demo was two tasks at one step: that's the 8 runs you saw.</p>
+    <p><span class="cue">[→]</span> The editor matters most. The paper used Claude Opus 4.8. If you don't set one, Harness² reuses your agent's model, so choose it on purpose.</p>
+    <p><span class="cue">[→]</span> And there's no spend cap yet. Do a dry run first, then start with one task.</p>
+  </aside>
+</section>
+
+<!-- 13 · rough edges -->
+<section class="slide" data-chap="Rough edges" data-t="14:30">
+  <h2>Where v0.1.0 still falls short</h2>
+  <div class="edges four mid">
+    <div class="r"><h3>It can keep the worse run</h3><p>Probes are signals, not proof. One pick took a 55-point output over a 95.</p><small>Paper, section 2.2 and appendix E.6</small></div>
+    <div class="r"><h3>Little room, no gain</h3><p>A community re-run on 80 task pairs with a 0.89 base saw no lift, though tokens fell.</p><small>Issue #201</small></div>
+    <div class="r"><h3>It can trim your rules</h3><p>Guardrails are editable and can’t be pinned yet. Executors get open network access.</p><small>Issues #94 and #219, README</small></div>
+    <div class="r"><h3>Not production-ready</h3><p>Three benchmarks, two executors, and your own tasks need an adapter. Shipping the result is up to you.</p><small>Issues #5, #64 and #149</small></div>
+  </div>
+  <aside class="notes">
+    <p>The abstract promised the honest part. Four things, from the paper and the issue tracker.</p>
+    <p><span class="cue">[→]</span> <b>It can keep the worse run.</b> The authors say probes <i>inform</i> composition, they don't verify correctness. Their own failure analysis shows a 55-point output picked over a 95.</p>
+    <p><span class="cue">[→]</span> <b>Little room, no gain.</b> Someone re-ran it on 80 task pairs where the base already scored 0.89. Tokens went down, the score didn't move. You need headroom.</p>
+    <p><span class="cue">[→]</span> <b>It can trim your rules.</b> Guardrails are just another editable file, and you can't pin your own yet. Executors have open network access, and key scrubbing is a blocklist: when I set it up, my provider's key wasn't on that list, so the agent could read it. Use a key you can rotate.</p>
+    <p><span class="cue">[→]</span> <b>Not production-ready.</b> Three benchmarks, OpenCode and Codex only, and your own tasks need an adapter. Treat it as a <b>method</b>, not a product. Which brings me to what you can do on Monday.</p>
+  </aside>
+</section>
+
+<!-- 14 · by hand -->
+<section class="slide" data-chap="By hand" data-t="15:25">
+  <h2>Do it by hand with the agent you use</h2>
+  <div class="flow mid">
+    <div class="r"><span class="ico blue"><svg><use href="#i-commit"/></svg></span><h3>Version it</h3><p>AGENTS.md, GEMINI.md, skills and scripts live in git.</p><code>git</code></div>
+    <div class="r"><span class="ico red"><svg><use href="#i-checklist"/></svg></span><h3>Keep a task set</h3><p>10–20 real tasks it got wrong, with what good looks like.</p><code>tasks/</code></div>
+    <div class="r"><span class="ico yellow"><svg><use href="#i-compare_arrows"/></svg></span><h3>Change one thing</h3><p>Run the same task on both versions, three times each.</p><code>ab.sh</code></div>
+    <div class="r"><span class="ico green"><svg><use href="#i-edit_note"/></svg></span><h3>Write the lesson</h3><p>Cue, lesson and evidence, where the next run reads it.</p><code>LESSONS.md</code></div>
+    <div class="r"><span class="ico blue"><svg><use href="#i-lock"/></svg></span><h3>Pin your rules</h3><p>Safety rules live outside anything an agent can edit.</p><code>read-only</code></div>
+  </div>
+  <p class="statement r">That’s propose, probe and compose by hand. The kit can hand the proposing and judging to open models.</p>
+  <aside class="notes">
+    <p>You don't need Harness² to use the idea. Here's the same loop by hand, with the agent you already use: Gemini CLI, Claude Code, Codex, OpenCode.</p>
+    <p><span class="cue">[→]</span> <b>Version it.</b> Your AGENTS.md, GEMINI.md, skills and scripts go in git, like code.</p>
+    <p><span class="cue">[→]</span> <b>Keep a task set.</b> Ten to twenty real tasks your agent got wrong, and what good looks like for each.</p>
+    <p><span class="cue">[→]</span> <b>Change one thing, run both.</b> Same task, old harness against new, three runs each because agents are noisy. Read both transcripts, not just the final answer.</p>
+    <p><span class="cue">[→]</span> <b>Write the lesson.</b> Steal Harness²'s format: the cue, the lesson, the evidence. Put it where the next run reads it.</p>
+    <p><span class="cue">[→]</span> <b>Pin your rules.</b> Safety and policy rules go where no agent can edit them.</p>
+    <p><span class="cue">[→]</span> That's propose, probe, compose, by hand. I made a small kit for the boring parts: a script that runs both versions and saves both transcripts, plus templates. And two more scripts that hand the proposing and the judging to open models. Here's that running.</p>
+  </aside>
+</section>
+
+<!-- 15 · the kit on open models -->
+<section class="slide" data-chap="The kit" data-t="16:35">
+  <h2>An open model improved the harness: 0/3 → 2/3</h2>
+  <p class="sub">The kit’s ledger example · agent GLM-5.3-Flash, editor GLM-5.3, judge Kimi K3.1 Pro · 3 runs a side</p>
+  <div class="kloop">
+    <div class="kstep r">
+      <p class="when"><i class="dot g"></i>1 · Base runs</p>
+      <code>ab.sh --judge … harness-a</code>
+      <div class="kres"><b>1/3</b><span>checks passed. The rest wrote the script’s 105.25.</span></div>
+      <p class="who">GLM-5.3-Flash through OpenCode</p>
+    </div>
+    <div class="kstep r">
+      <p class="when"><i class="dot blue"></i>2 · Propose</p>
+      <code>propose.py … --branches</code>
+      <h3>“A script that runs cleanly can still be wrong.”</h3>
+      <p>Check its number a second way. Plus a domain edit, each on its own branch.</p>
+      <p class="who">GLM-5.3 reads the base transcripts</p>
+    </div>
+    <div class="kstep r">
+      <p class="when"><i class="dot red"></i>3 · Probe and judge</p>
+      <code>ab.sh --judge … propose/invariant</code>
+      <div class="kres"><b class="c-green">2/3</b><span>checks passed, judge 5/5. Base 0/3 in the same runs.</span></div>
+      <p class="who">Kimi K3.1 Pro grades each run blind</p>
+    </div>
+  </div>
+  <div class="runstats r">
+    <div><b>$0.38</b><span>the whole loop, 15 agent runs and 18 model calls</span></div>
+    <div><b>7 min</b><span>end to end on my laptop</span></div>
+    <div class="nb"><b class="nbmark"><img src="/slides/harness2/assets/nebius.svg" alt="Nebius"><em>Token Factory</em></b><span>one API key for the agent, editor and judge</span></div>
+  </div>
+  <p class="src">The domain edit, about filters that drop negative amounts, went 3/3. Agent cost from opencode stats, the rest at list prices. One small example, not proof that the edits generalize.</p>
+  <aside class="notes">
+    <p>Here's the kit's own example, end to end. A ledger with a refund in it, and a script that quietly drops negative amounts. Every model call goes to <b>open models on Nebius Token Factory</b>.</p>
+    <p><span class="cue">[→]</span> <b>Base runs.</b> Three runs of a small, fast model, GLM-5.3-Flash, through OpenCode. One of three got it right. The other two trusted the script and wrote 105.25. (With the full GLM-5.3, the base already passes two of three: less room to improve.)</p>
+    <p><span class="cue">[→]</span> <b>Propose.</b> propose.py hands the three transcripts to GLM-5.3. Like Harness², it writes two edits. The invariant one: "a script that runs cleanly can still be wrong, check its number a second way." The domain one is about filters that drop negative amounts. Each goes on its own git branch.</p>
+    <p><span class="cue">[→]</span> <b>Probe and judge.</b> ab.sh again, base against the new branch, three runs each. Kimi K3.1 Pro grades every run against the rubric without knowing which harness made it. Two of three, against zero of three. The domain edit went three of three, but it nearly names the bug, so the invariant edit is the one I'd keep, marked "revisit".</p>
+    <p><span class="cue">[→]</span> So an open model read the failures and wrote the rule my harness was missing: <b>zero of three to two of three</b>, in the same runs. The whole loop took <b>seven minutes and 38 cents</b>, fifteen agent runs and eighteen model calls on one Nebius Token Factory API key. Cheap enough to run every time you change your AGENTS.md.</p>
+  </aside>
+</section>
+
+<!-- 16 · homework -->
+<section class="slide" data-chap="Homework" data-t="17:50">
+  <h2>Your homework</h2>
+  <div class="hw mid">
+    <div class="hwrow r"><div><p class="when"><i class="dot blue"></i>Tonight · 10 minutes</p><h3>Run the keyless demo</h3><p>Then put your AGENTS.md or GEMINI.md and skills in git.</p></div>
+      <pre>git clone https://github.com/google-research/harness2
+cd harness2 &amp;&amp; uv venv --python 3.12 .venv
+source .venv/bin/activate &amp;&amp; uv pip install -e '.[render]'
+harness2-demo --output runs/demo --k 2</pre></div>
+    <div class="hwrow r"><div><p class="when"><i class="dot red"></i>This week · 1 hour</p><h3>Run the loop on your agent</h3><p>Save 10 tasks it got wrong. Let an open model propose one change. Read both transcripts. Write the lesson.</p></div>
+      <pre>export NEBIUS_API_KEY=…  AGENT='gemini -p'
+./ab.sh -n 3 --judge tasks/my-task main
+./propose.py tasks/my-task ab-runs/latest --branches
+./ab.sh -n 3 --judge tasks/my-task main propose/invariant</pre></div>
+    <div class="hwrow r"><div><p class="when"><i class="dot green"></i>This month</p><h3>Run Harness² on one real task</h3><p>On an open model, with the .env you saw earlier. Then pin your guardrails, or help with issue #4, #5 or #64.</p></div>
+      <pre>export HARNESS2_SOLVER_MODEL=nebius/zai-org/GLM-5.3
+harness2-setup jb &amp;&amp; harness2-check --bench jb
+harness2 --bench jb --k 1 --only-domains technical_writers \
+  --max-tasks 1</pre></div>
+  </div>
+  <p class="src">Every command, the scripts and the templates are in the kit: github.com/Arindam200/harness-kit</p>
+  <aside class="notes">
+    <p>So, homework. Three sizes.</p>
+    <p><span class="cue">[→]</span> <b>Tonight, ten minutes.</b> Run the keyless demo you just saw. Four commands, no API keys. Then put your AGENTS.md or GEMINI.md in git.</p>
+    <p><span class="cue">[→]</span> <b>This week, one hour.</b> Save ten tasks your agent got wrong. Run them on your own agent, Gemini CLI or whatever you use, let an open model propose a change, run both versions three times, read both transcripts, write the lesson. Or skip propose.py and make the change yourself.</p>
+    <p><span class="cue">[→]</span> <b>This month.</b> Run Harness² itself on one real task, on an open model, with the .env from earlier. And if you want to give back: the spend cap, local tasks and more agents are all open issues.</p>
+    <p>Everything on this slide is in the kit. And if you need credits for the API calls, that's next.</p>
+  </aside>
+</section>
+
+<!-- 17 · Nebius AI Builder Program -->
+<section class="slide" data-chap="Free credits" data-t="18:30">
+  <img class="bp-logo" src="/slides/harness2/assets/nebius.svg" alt="Nebius">
+  <h2>Run it tonight on free credits</h2>
+  <p class="sub">The Nebius AI Builder Program: free to join, and students are welcome.</p>
+  <div class="bp mid">
+    <div class="credits r">
+      <div class="cr hl"><b>$25</b><div><h3>Token Factory</h3><p>The open models you just saw, like GLM-5.3 and Kimi K3.1 Pro. Enough for about 65 runs of the kit’s whole loop.</p></div></div>
+      <div class="cr"><b>$25</b><div><h3>AI Cloud</h3><p>GPUs to host your own model</p></div></div>
+      <div class="cr"><b>$25</b><div><h3>Tavily</h3><p>Web search for your agents</p></div></div>
+      <div class="cr"><b>$50</b><div><h3>Toloka</h3><p>Evaluation for your agents</p></div></div>
+    </div>
+    <div class="qr r"><img src="/slides/harness2/assets/qr-builders.svg" alt="QR code for dev.nebius.com/builders"><span>dev.nebius.com/builders</span></div>
+  </div>
+  <div class="partners r"><p>Plus a free Agentic AI course, a $1 certification, and Discord office hours with Nebius engineers. Partners include:</p><img src="/slides/harness2/assets/nebius-partners.png" alt="Partner logos: NVIDIA, LangChain, Toloka, Tavily, Cognition, Composio, Hugging Face, MiniMax, OpenHands, Prime Intellect, Reflection, Qwen"></div>
+  <aside class="notes">
+    <p>One more thing before questions. If you want to try all of this tonight without paying: Nebius has an <b>AI Builder Program</b>. It's free to join, and students are welcome.</p>
+    <p><span class="cue">[→]</span> You get <b>$25 of Token Factory credit</b>: the same open models and the same one-key setup you just saw. The kit's whole loop cost 38 cents, so that's about 65 runs. Plus $25 of AI Cloud credit for GPUs, $25 of Tavily for web search and $50 of Toloka for evaluation.</p>
+    <p><span class="cue">[→]</span> There's also a free hands-on Agentic AI course, a one-dollar certification, and a Discord with office hours.</p>
+    <p><span class="cue">[→]</span> Scan the QR: sign up, verify your email, claim your credits. It stays on the last slide too.</p>
+    <p style="color:#80868B;font-size:19px">From dev.nebius.com/builders, read 17 Dec 2026. Partner offers are subject to eligibility and partner terms. The QR carries utm_campaign=devfest-nepal.</p>
+  </aside>
+</section>
+
+<!-- 18 · thanks -->
+<section class="slide end" data-theme="end" data-chap="Questions" data-t="18:45">
+  <p class="event"><span class="gdots"><i></i><i></i><i></i><i></i></span>DevFest Nepal 2026 · Kathmandu</p>
+  <div class="l">
+    <h1>Thank you</h1>
+    <p class="q">Questions?</p>
+    <dl class="links">
+      <dt>Kit</dt><dd>github.com/Arindam200/harness-kit</dd>
+      <dt>Code</dt><dd>github.com/google-research/harness2</dd>
+      <dt>Paper</dt><dd>arxiv.org/abs/2610.14224</dd>
+      <dt>Models</dt><dd>nebius.com/token-factory</dd>
+      <dt>Credits</dt><dd>dev.nebius.com/builders</dd>
+      <dt>Me</dt><dd>@Arindam_1729 on X and YouTube</dd>
+    </dl>
+  </div>
+  <div class="qrs">
+    <div class="qr"><img src="/slides/harness2/assets/qr-kit.svg" alt="QR code for github.com/Arindam200/harness-kit"><span>The homework kit</span></div>
+    <div class="qr"><img src="/slides/harness2/assets/qr-builders.svg" alt="QR code for dev.nebius.com/builders"><span>Free Nebius credits</span></div>
+  </div>
+  <aside class="notes">
+    <p><b>Thank you, Kathmandu!</b></p>
+    <p>Two QR codes. The first opens the kit: the homework, ab.sh, propose.py, judge.py and the templates, with links to Harness² and the paper. The second is the Nebius Builder Program, for the free credits. The kit runs on open models on Nebius Token Factory by default.</p>
+    <p>I'm @Arindam_1729 everywhere. Find me after this if you want to talk agents.</p>
+    <p>Questions?</p>
+    <p style="color:#80868B;font-size:19px">Likely questions: (1) Does it work with Claude Code or Gemini CLI? Not yet. Only OpenCode and Codex; issue #64 asks for more. (2) Cost? Each step is 4 task runs plus 3 editor jobs, times k steps, and no $ cap yet. (3) Production? Run it offline on failed tasks, review the diff, ship the harness (#149). (4) Weaker vs stronger models? GLM-5 gained +11.5 on WorkBuddy, Gemini 3.5 Flash +5.1. (5) Other models for propose and judge? Any OpenAI-compatible endpoint: set KIT_BASE_URL, KIT_API_KEY, PROPOSE_MODEL, JUDGE_MODEL. (6) Did you run Harness² yourself? Yes, this week on Nebius with GLM-5.3, on JobBench and LAB tasks. My single k = 1 steps haven't beaten their base yet, which is the paper's own warning that one step can keep the worse run. I'll share numbers once I've run more. (7) Is the Builder Program really free? Yes, free to join; partner offers have their own terms.</p>
+  </aside>
+</section>
+
+</main></div>
+<script src="/slides/harness2/deck.js"></script>
+</body></html>

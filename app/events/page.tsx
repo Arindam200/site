@@ -17,6 +17,7 @@ interface Event {
   place: string;
   date: string;
   link: string;
+  slides?: string; // Path to the hosted deck, if any
 }
 
 const events: Event[] = [
@@ -31,6 +32,7 @@ const events: Event[] = [
     place: "Kathmandu, Nepal",
     date: "19th December, 2026",
     link: "https://github.com/Arindam200/harness-kit",
+    slides: "/slides/harness2",
   },
   {
     id: "event-gdg-kolkata-2026",
@@ -133,6 +135,14 @@ export default function EventsPage() {
               >
                 Check it out →
               </Link>
+              {event.slides && (
+                <a
+                  href={event.slides}
+                  className="ml-4 text-sm underline text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100"
+                >
+                  Slides →
+                </a>
+              )}
               {index < events.length - 1 && (
                 <hr className="my-6 border-neutral-100 dark:border-neutral-800" />
               )}
