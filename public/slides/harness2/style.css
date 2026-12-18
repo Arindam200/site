@@ -345,3 +345,19 @@ body.presenter .viewport{display:none}
 .st.e1{background:var(--blue-t)}.st.e1 b{color:var(--blue-d)}
 .st.e2{background:var(--yellow-t)}.st.e2 b{color:var(--yellow-d)}
 .st.e3{background:var(--g100)}
+
+/* ---------- v9: about-me slide ---------- */
+.me{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:80px;align-items:center}
+.me-head{display:flex;align-items:center;gap:36px;margin-bottom:44px}
+.me-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none}
+.me-head .sub{margin-top:10px}
+.me-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;align-items:start;padding:26px 28px;border:1.5px solid var(--g200);border-radius:22px}
+.mc .ml{width:72px;height:72px;border-radius:18px;background:var(--g50);display:grid;place-items:center}
+.mc .ml img{width:44px;height:44px;object-fit:contain}
+.mc .ml.two{grid-template-columns:1fr 1fr;padding:0 8px;gap:4px}.mc .ml.two img{width:26px;height:26px;border-radius:6px}
+.mc .lbl{font-size:20px;margin-bottom:4px}
+.mc h3{font-size:31px;margin:0 0 6px}
+.mc p:not(.lbl){font-size:22px;line-height:1.38;color:var(--g700)}
+.me .qr img{width:250px;height:250px;padding:24px}
+.me .qr span{font:500 21px var(--mono);color:var(--g800)}

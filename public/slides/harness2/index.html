@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fix the Harness, Not the Model · DevFest Nepal 2026</title>
-<meta name="claude:search" content="An 18-slide conference talk deck on Harness², a research framework that lets AI agents improve their own harness (prompts, tools, memory, skills) instead of the model weights. Click or use the arrow keys to step through slides, reveals and a recorded terminal demo that pauses after each beat. Clean white Google-style slides with a ring diagram, bar charts, flow diagrams and speaker notes; also called a presentation or slideshow.">
+<meta name="claude:search" content="A 19-slide conference talk deck on Harness², a research framework that lets AI agents improve their own harness (prompts, tools, memory, skills) instead of the model weights. Click or use the arrow keys to step through slides, reveals and a recorded terminal demo that pauses after each beat. Clean white Google-style slides with a ring diagram, bar charts, flow diagrams and speaker notes; also called a presentation or slideshow.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/slides/harness2/fonts/fonts.css">
 <link rel="stylesheet" href="/slides/harness2/style.css">
@@ -40,7 +40,7 @@
 <div class="foot"><span class="gdots"><i></i><i></i><i></i><i></i></span><span>Fix the harness, not the model</span><span class="pg"></span></div>
 
 <!-- 1 · cover -->
-<section class="slide cover" data-theme="cover" data-chap="Title" data-t="0:40">
+<section class="slide cover" data-theme="cover" data-chap="Title" data-t="0:25">
   <svg class="bg-art" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1258.2,548.6 A410,410 0 0 1 1370.1,278.3" fill="none" stroke="#4285F4" stroke-width="116"/><path d="M1386.3,262.1 A410,410 0 0 1 1656.6,150.2" fill="none" stroke="#4285F4" stroke-width="116"/><path d="M1679.4,150.2 A410,410 0 0 1 1949.7,262.1" fill="none" stroke="#4285F4" stroke-width="116"/><path d="M1965.9,278.3 A410,410 0 0 1 2077.8,548.6" fill="none" stroke="#4285F4" stroke-width="116"/><path d="M2077.8,571.4 A410,410 0 0 1 1965.9,841.7" fill="none" stroke="#EA4335" stroke-width="116"/><path d="M1949.7,857.9 A410,410 0 0 1 1679.4,969.8" fill="none" stroke="#EA4335" stroke-width="116"/><path d="M1656.6,969.8 A410,410 0 0 1 1386.3,857.9" fill="none" stroke="#FBBC04" stroke-width="116"/><path d="M1370.1,841.7 A410,410 0 0 1 1258.2,571.4" fill="none" stroke="#34A853" stroke-width="116"/><circle cx="1668" cy="560" r="318.0" fill="#F1F3F4"/><text x="1668" y="578" text-anchor="middle" font-size="54" font-weight="500" fill="#5F6368">Model</text></svg>
   <p class="event"><span class="gdots"><i></i><i></i><i></i><i></i></span>DevFest Nepal 2026 · Kathmandu</p>
   <h1>Fix the harness,<br>not the model</h1>
@@ -50,15 +50,39 @@
     <div><b>Arindam Majumder</b><span>Co-founder, Studio1 · @Arindam_1729</span></div>
   </div>
   <aside class="notes">
-    <p><b>Namaste, Kathmandu!</b> (Pause. Smile. Wait for the room.)</p>
-    <p>I'm Arindam. I co-founded Studio1. We do content and developer marketing for DevTools companies, so I spend most of my week building with agents and watching them fail.</p>
-    <p>Today: why the stuff <b>around</b> your model matters as much as the model, and a Google research project that improves that stuff on its own.</p>
-    <p>About 20 minutes, one short demo, then questions.</p>
+    <p><b>Namaste, Kathmandu!</b> (Pause. Smile. Let the room settle.)</p>
+    <p>Today I'll show you why the things <b>around</b> your model matter as much as the model. And a project from Google that improves those things on its own.</p>
+    <p>About twenty minutes, one short demo, then questions. But first, very quickly, who am I?</p>
   </aside>
 </section>
 
+<!-- 2 · about me -->
+<section class="slide" data-chap="About me" data-t="1:00">
+  <div class="me mid">
+    <div class="me-l">
+      <div class="me-head">
+        <img class="me-photo" src="/slides/harness2/assets/arindam.webp" alt="Arindam Majumder">
+        <div><h2>Hi, I'm Arindam</h2><p class="sub">Co-founder of Studio1 · @Arindam_1729 on X and YouTube</p></div>
+      </div>
+      <div class="me-grid">
+        <div class="mc"><span class="ml"><img src="/slides/harness2/assets/logo-studio1.svg" alt=""></span><div><p class="lbl c-blue">Co-founder</p><h3>Studio1</h3><p>Technical content, agent demos and developer advocacy for DevTools and AI startups.</p></div></div>
+        <div class="mc"><span class="ml"><img src="/slides/harness2/assets/logo-github.svg" alt=""></span><div><p class="lbl c-green">Open source</p><h3>awesome-ai-apps</h3><p>17K+ stars on GitHub, with 100+ agent examples you can run.</p></div></div>
+        <div class="mc"><span class="ml two"><img src="/slides/harness2/assets/logo-vid0.png" alt=""><img src="/slides/harness2/assets/logo-formaly.png" alt=""></span><div><p class="lbl c-yellow">Apps</p><h3>Vid0 and Formaly</h3><p>YouTube growth analytics, and conversational forms (#3 on Product Hunt).</p></div></div>
+        <div class="mc"><span class="ml"><img src="/slides/harness2/assets/logo-youtube.svg" alt=""></span><div><p class="lbl c-red">YouTube</p><h3>Hands-on AI tutorials</h3><p>Agents, MCP and new models, with 210K+ views.</p></div></div>
+      </div>
+    </div>
+    <div class="qr"><img src="/slides/harness2/assets/qr-links.svg" alt="QR code for linktr.ee/arindam_1729"><span>linktr.ee/arindam_1729</span></div>
+  </div>
+  <aside class="notes">
+    <p>I'm Arindam. I co-founded <b>Studio1</b>: we help DevTools and AI startups with technical content, agent demos and developer advocacy.</p>
+    <p>I maintain <b>awesome-ai-apps</b>, an open-source collection of agent examples with over 17,000 stars. I build apps like <b>Vid0</b> and <b>Formaly</b>. And I make hands-on AI videos on <b>YouTube</b>.</p>
+    <p>So most of my week goes to building with AI agents, and watching them fail. Everything I make is behind this one QR. Now, a question for you.</p>
+  </aside>
+</section>
+
+
 <!-- 2 · hook -->
-<section class="slide" data-chap="Quick question" data-t="1:30">
+<section class="slide" data-chap="Quick question" data-t="1:50">
   <h2>Your agent keeps failing a task.<br>What do you change?</h2>
   <div class="options mid">
     <div class="r"><span class="letter">A</span><h3>Use a bigger model</h3><p>Switch to the newest, largest model and pay more for every call.</p></div>
@@ -67,15 +91,17 @@
   </div>
   <p class="statement r">Most of us reach for A or B. This talk is about C.</p>
   <aside class="notes">
-    <p><b>Show of hands.</b> Your agent keeps failing the same task. Who tries a bigger model? <span class="cue">[→ A]</span></p>
-    <p>Who fine-tunes? <span class="cue">[→ B]</span> Who goes and fixes the prompt, the tools, the memory? <span class="cue">[→ C]</span></p>
-    <p>A is one line of config, so most of us start there. B is expensive and slow.</p>
-    <p>But a lot of what makes an agent good isn't in the weights at all. <span class="cue">[→]</span> That's C, and that's this talk.</p>
+    <p>Quick show of hands. Your agent keeps failing the same task. What do you change?</p>
+    <p><span class="cue">[→ A]</span> Who switches to a <b>bigger model</b>? (Count the hands.)</p>
+    <p><span class="cue">[→ B]</span> Who <b>fine-tunes</b>? (Fewer hands.)</p>
+    <p><span class="cue">[→ C]</span> And who goes and fixes <b>what's around the model</b>: the prompt, the tools, the memory?</p>
+    <p>A is one line of config, so most of us start there. B costs data, GPUs and weeks.</p>
+    <p><span class="cue">[→]</span> But a lot of what makes an agent good isn't in the weights at all. That's C. And that's this talk.</p>
   </aside>
 </section>
 
 <!-- 3 · agent = model + harness -->
-<section class="slide" data-chap="The idea" data-t="2:40">
+<section class="slide" data-chap="The idea" data-t="3:00">
   <h2>An agent is a model<br>plus a harness</h2>
   <div class="ring-l">
     <p class="lead r">The harness is everything around the model that lets it act. Harness² treats these eight parts as files it can edit.</p>
@@ -83,15 +109,15 @@
   </div>
   <svg class="ringfig" viewBox="0 0 1080 720" role="img" aria-label="Eight harness components around the model: system prompt, guardrails, memory and skills (context); tool guidance and scripts (tools); subagents (delegation); plugins (middleware)"><path d="M565.0,136.1 A206,206 0 0 1 702.1,192.8" fill="none" stroke="#4285F4" stroke-width="74"/><path d="M709.2,199.9 A206,206 0 0 1 765.9,337.0" fill="none" stroke="#4285F4" stroke-width="74"/><path d="M765.9,347.0 A206,206 0 0 1 709.2,484.1" fill="none" stroke="#4285F4" stroke-width="74"/><path d="M702.1,491.2 A206,206 0 0 1 565.0,547.9" fill="none" stroke="#4285F4" stroke-width="74"/><path d="M555.0,547.9 A206,206 0 0 1 417.9,491.2" fill="none" stroke="#EA4335" stroke-width="74"/><path d="M410.8,484.1 A206,206 0 0 1 354.1,347.0" fill="none" stroke="#EA4335" stroke-width="74"/><path d="M354.1,337.0 A206,206 0 0 1 410.8,199.9" fill="none" stroke="#FBBC04" stroke-width="74"/><path d="M417.9,192.8 A206,206 0 0 1 555.0,136.1" fill="none" stroke="#34A853" stroke-width="74"/><circle cx="560" cy="342" r="147.0" fill="#F1F3F4"/><text x="560" y="348" text-anchor="middle" font-size="40" font-weight="500" fill="#3C4043">Model</text><text x="560" y="386" text-anchor="middle" font-size="22" fill="#80868B">weights frozen</text><use href="#i-description" x="682" y="24" width="44" height="44" fill="#1A73E8"/><text x="738" y="57" font-size="30" font-weight="500" fill="#3C4043">System prompt</text><use href="#i-shield" x="856" y="198" width="44" height="44" fill="#1A73E8"/><text x="912" y="231" font-size="30" font-weight="500" fill="#3C4043">Guardrails</text><use href="#i-history" x="856" y="442" width="44" height="44" fill="#1A73E8"/><text x="912" y="475" font-size="30" font-weight="500" fill="#3C4043">Memory</text><use href="#i-menu_book" x="682" y="616" width="44" height="44" fill="#1A73E8"/><text x="738" y="649" font-size="30" font-weight="500" fill="#3C4043">Skills</text><use href="#i-build" x="394" y="616" width="44" height="44" fill="#C5221F"/><text x="382" y="649" text-anchor="end" font-size="30" font-weight="500" fill="#3C4043">Tool guidance</text><use href="#i-terminal" x="220" y="442" width="44" height="44" fill="#C5221F"/><text x="208" y="475" text-anchor="end" font-size="30" font-weight="500" fill="#3C4043">Scripts</text><use href="#i-account_tree" x="220" y="198" width="44" height="44" fill="#B06000"/><text x="208" y="231" text-anchor="end" font-size="30" font-weight="500" fill="#3C4043">Subagents</text><use href="#i-extension" x="394" y="24" width="44" height="44" fill="#188038"/><text x="382" y="57" text-anchor="end" font-size="30" font-weight="500" fill="#3C4043">Plugins</text><circle cx="246" cy="694" r="8" fill="#4285F4"/><text x="264" y="702" font-size="23" fill="#5F6368">Context</text><circle cx="402" cy="694" r="8" fill="#EA4335"/><text x="420" y="702" font-size="23" fill="#5F6368">Tools</text><circle cx="532" cy="694" r="8" fill="#FBBC04"/><text x="550" y="702" font-size="23" fill="#5F6368">Delegation</text><circle cx="725" cy="694" r="8" fill="#34A853"/><text x="743" y="702" font-size="23" fill="#5F6368">Middleware</text></svg>
   <aside class="notes">
-    <p>One idea for today: <b>an agent is a model plus a harness</b>.</p>
-    <p>New to the word? The <b>harness</b> is everything around the model that lets it act. These are the eight parts Harness² can edit: system prompt, guardrails, memory, skills, tool guidance, scripts, subagents and plugins. <span class="cue">[→]</span></p>
-    <p>Think of them as <b>four pillars</b>, the paper's grouping. <b>Context</b>: what the model sees, and when. <b>Tools</b>: what it can call, and how. <b>Delegation</b>: when it hands work to a subagent. <b>Middleware</b>: hooks on every tool call, outside the model's say. <b>Harnessing</b> just means making that system better.</p>
-    <p><span class="cue">[→]</span> If you've written an AGENTS.md, a GEMINI.md, a CLAUDE.md or a skill folder, you've already built a harness. By hand.</p>
+    <p>Here's the one idea for today: <b>an agent is a model plus a harness</b>. The model sits in the middle, and it's frozen. We don't touch its weights.</p>
+    <p><span class="cue">[→]</span> If the word is new: the <b>harness</b> is everything around the model that lets it act. Harness² sees eight parts: system prompt, guardrails, memory, skills, tool guidance, scripts, subagents and plugins.</p>
+    <p>The colours are four groups. <b>Context</b>: what the model sees. <b>Tools</b>: what it can call. <b>Delegation</b>: when it hands work to a helper agent. And <b>middleware</b>: checks on every tool call that the model can't skip.</p>
+    <p><span class="cue">[→]</span> Now, if you've ever written an AGENTS.md, a GEMINI.md or a skill folder... congratulations. You've already built a harness. By hand.</p>
   </aside>
 </section>
 
 <!-- 4 · a harness is a folder -->
-<section class="slide" data-chap="On disk" data-t="3:25">
+<section class="slide" data-chap="On disk" data-t="3:45">
   <h2>In Harness², a harness is a folder</h2>
   <p class="sub">The real folder from my demo run. The editor changes these files, never the model.</p>
   <div class="tree mid">
@@ -107,15 +133,14 @@
   </div>
   <p class="statement r">If it’s a file, you can version it, diff it and test it.</p>
   <aside class="notes">
-    <p>Here's what that looks like on disk. This is the <b>actual folder</b> from my demo run: eight parts, each one a plain file or folder.</p>
-    <p>You already have most of these. AGENTS.md or GEMINI.md is your system prompt. Skill folders, hooks, MCP tool descriptions, helper scripts.</p>
-    <p>The highlighted one, <b>scripts/summarize.py</b>, is the file you'll watch Harness² fix in the demo.</p>
-    <p><span class="cue">[→]</span> And if it's a file, you can <b>version it, diff it and test it</b>. Hold on to that. It's your homework.</p>
+    <p>In Harness², a harness is literally a folder. This is the real one from my demo run. Every part is a plain file: the system prompt is Markdown, skills are folders, tool descriptions are text.</p>
+    <p>See the highlighted one, <b>scripts/summarize.py</b>? Keep an eye on it. That's the file you'll watch Harness² fix in the demo.</p>
+    <p><span class="cue">[→]</span> And this is why it matters: if it's a file, you can <b>version it, diff it and test it</b>, just like code. Hold on to that. It's your homework.</p>
   </aside>
 </section>
 
 <!-- 5 · the problem -->
-<section class="slide" data-chap="The problem" data-t="4:20">
+<section class="slide" data-chap="The problem" data-t="4:40">
   <h2>One harness for every task</h2>
   <p class="sub">Your coding agent ships one harness, written before anyone saw your task.</p>
   <div class="cols3 mid big">
@@ -125,17 +150,17 @@
   </div>
   <p class="statement r">Can an agent improve its own harness while it works, with no retraining and no labels?</p>
   <aside class="notes">
-    <p>Here's the flaw. Claude Code, Codex, Gemini CLI: each ships <b>one harness for every task</b>. Same system prompt, same tools, whether you're fixing a bug or reviewing a contract.</p>
-    <p>So we patch it by hand, with AGENTS.md files and skills. And hand-tuning breaks down for three reasons.</p>
+    <p>So what's the problem? Claude Code, Codex, Gemini CLI: each one ships <b>one harness for every task</b>. Same prompt, same tools, whether you're fixing a bug or reviewing a contract. It was written before anyone saw your task.</p>
+    <p>So we patch it by hand. And that breaks down for three reasons.</p>
     <p><span class="cue">[→]</span> <b>Unseen tasks.</b> Agents meet work nobody planned for.</p>
-    <p><span class="cue">[→]</span> <b>No answer key.</b> Real work has no unit test that says "this prompt edit helped".</p>
+    <p><span class="cue">[→]</span> <b>No answer key.</b> Real work has no test that tells you "this prompt edit helped".</p>
     <p><span class="cue">[→]</span> <b>It doesn't travel.</b> What you tuned for one task rarely helps the next.</p>
-    <p><span class="cue">[→]</span> So the research question: can the agent improve its harness while it works, with no retraining and no labels?</p>
+    <p><span class="cue">[→]</span> So the research question: can the agent improve its own harness while it works? No retraining, no labels.</p>
   </aside>
 </section>
 
 <!-- 6 · Harness² two loops -->
-<section class="slide" data-chap="Harness²" data-t="5:35">
+<section class="slide" data-chap="Harness²" data-t="5:55">
   <h2>Harness²: the agent improves its own harness</h2>
   <p class="sub">From Google Cloud AI Research. Paper on arXiv in October 2026, code under Apache 2.0, works with OpenCode and Codex.</p>
   <svg class="loops mid r" viewBox="0 0 1664 300" role="img" aria-label="Three tasks in a row; each runs its own propose, probe, compose loop, and a green arrow carries the adopted harness and lessons from each task to the next"><rect x="0" y="16" width="440" height="196" rx="24" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/><text x="36" y="98" font-size="40" font-weight="500" fill="#202124">Task 1</text><text x="36" y="148" font-size="25" fill="#5F6368">propose → probe → compose</text><use href="#i-autorenew" x="322" y="46" width="88" height="88" fill="#1A73E8"/><rect x="612" y="16" width="440" height="196" rx="24" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/><text x="648" y="98" font-size="40" font-weight="500" fill="#202124">Task 2</text><text x="648" y="148" font-size="25" fill="#5F6368">propose → probe → compose</text><use href="#i-autorenew" x="934" y="46" width="88" height="88" fill="#1A73E8"/><rect x="1224" y="16" width="440" height="196" rx="24" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/><text x="1260" y="98" font-size="40" font-weight="500" fill="#202124">Task 3</text><text x="1260" y="148" font-size="25" fill="#5F6368">propose → probe → compose</text><use href="#i-autorenew" x="1546" y="46" width="88" height="88" fill="#1A73E8"/><path d="M220.0,212 V262 Q220.0,278 236.0,278 H816.0 Q832.0,278 832.0,262 V222" fill="none" stroke="#34A853" stroke-width="5" marker-end="url(#ahg)"/><text x="526.0" y="262" text-anchor="middle" font-size="22" font-weight="500" fill="#188038">harness + lessons</text><path d="M832.0,212 V262 Q832.0,278 848.0,278 H1428.0 Q1444.0,278 1444.0,262 V222" fill="none" stroke="#34A853" stroke-width="5" marker-end="url(#ahg)"/><text x="1138.0" y="262" text-anchor="middle" font-size="22" font-weight="500" fill="#188038">harness + lessons</text><path d="M1444.0,212 V262 Q1444.0,278 1460.0,278 H1660" fill="none" stroke="#34A853" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
@@ -144,30 +169,31 @@
     <div class="r"><h3><span class="dot green"></span>Level 2 · across tasks</h3><p>Save the adopted harness and lessons backed by evidence, so the next task starts smarter.</p></div>
   </div>
   <aside class="notes">
-    <p>Harness² comes from <b>Google Cloud AI Research</b>. The paper went on arXiv in October, and the code is Apache 2.0. It wraps coding agents you may already use: OpenCode and Codex.</p>
-    <p><span class="cue">[→ diagram]</span> Picture a stream of tasks. Each task gets its own improvement loop, and what it learns is passed on to the next.</p>
-    <p><span class="cue">[→]</span> <b>Level 1, within a task:</b> propose edits, test them on the same task, keep a better harness. <b>k</b> is the budget, meaning how many rounds you allow.</p>
-    <p><span class="cue">[→]</span> <b>Level 2, across tasks:</b> save the harness it adopted and the lessons, with evidence, so the next task starts smarter. Level 1 improves the work. Level 2 improves <i>how</i> it improves. That's the "squared".</p>
+    <p>That's what <b>Harness²</b> does. It's from Google Cloud AI Research. The paper came out in October, the code is open source, and it wraps coding agents you may already use: OpenCode and Codex.</p>
+    <p><span class="cue">[→ diagram]</span> Picture a stream of tasks. Each task gets its own small improvement loop, and what it learns is handed to the next task.</p>
+    <p><span class="cue">[→]</span> So there are two levels. <b>Level 1</b>, inside one task: try edits to the harness, test them on that same task, keep the better harness. Each try is called a step, and how many steps it gets is the budget, <b>k</b>.</p>
+    <p><span class="cue">[→]</span> <b>Level 2</b>, across tasks: it saves the harness it chose, plus written lessons with evidence. So the next task starts smarter.</p>
+    <p>Level 1 improves the work. Level 2 improves <b>how it improves</b>. That's the "squared".</p>
   </aside>
 </section>
 
 <!-- 7 · Propose Probe Compose -->
-<section class="slide" data-chap="One step" data-t="7:10">
+<section class="slide" data-chap="One step" data-t="7:20">
   <h2>One step: propose, probe, compose</h2>
   <svg class="ppc mid r" viewBox="0 0 1664 560" role="img" aria-label="A reference run feeds a harness editor that proposes an invariant edit and a domain edit; each is probed by running the same task with the same frozen model; the composer compares the runs with the reference and produces a refined harness"><text x="0" y="50" font-size="34" font-weight="500" fill="#202124">Reference</text><text x="0" y="92" font-size="22" fill="#5F6368">the current harness</text><circle cx="360" cy="40" r="20" fill="#1A73E8"/><text x="360" y="48" text-anchor="middle" font-size="22" font-weight="500" fill="#fff">1</text><text x="392" y="50" font-size="34" font-weight="500" fill="#202124">Propose</text><text x="340" y="92" font-size="22" fill="#5F6368">an editor agent writes two edits</text><circle cx="810" cy="40" r="20" fill="#EA4335"/><text x="810" y="48" text-anchor="middle" font-size="22" font-weight="500" fill="#fff">2</text><text x="842" y="50" font-size="34" font-weight="500" fill="#202124">Probe</text><text x="790" y="92" font-size="22" fill="#5F6368">same task, same frozen model</text><circle cx="1260" cy="40" r="20" fill="#34A853"/><text x="1260" y="48" text-anchor="middle" font-size="22" font-weight="500" fill="#fff">3</text><text x="1292" y="50" font-size="34" font-weight="500" fill="#202124">Compose</text><text x="1240" y="92" font-size="22" fill="#5F6368">compare the runs</text><rect x="0" y="222" width="250" height="126" rx="20" fill="#F1F3F4"/><text x="125.0" y="281.0" text-anchor="middle" font-size="29" font-weight="500" fill="#202124">Reference run</text><text x="125.0" y="315.0" text-anchor="middle" font-size="21" fill="#5F6368">current harness</text><rect x="340" y="140" width="360" height="126" rx="20" fill="#4285F4"/><text x="520.0" y="199.0" text-anchor="middle" font-size="29" font-weight="500" fill="#fff">Invariant edit</text><text x="520.0" y="233.0" text-anchor="middle" font-size="21" fill="rgba(255,255,255,.88)">general, helps anywhere</text><rect x="340" y="304" width="360" height="126" rx="20" fill="#FBBC04"/><text x="520.0" y="363.0" text-anchor="middle" font-size="29" font-weight="500" fill="#202124">Domain edit</text><text x="520.0" y="397.0" text-anchor="middle" font-size="21" fill="#5F6368">specific to this task</text><rect x="790" y="140" width="360" height="126" rx="20" fill="#fff" stroke="#4285F4" stroke-width="3"/><text x="970.0" y="199.0" text-anchor="middle" font-size="29" font-weight="500" fill="#202124">Run with invariant edit</text><text x="970.0" y="233.0" text-anchor="middle" font-size="21" fill="#5F6368">trajectory + output</text><rect x="790" y="304" width="360" height="126" rx="20" fill="#fff" stroke="#FBBC04" stroke-width="3"/><text x="970.0" y="363.0" text-anchor="middle" font-size="29" font-weight="500" fill="#202124">Run with domain edit</text><text x="970.0" y="397.0" text-anchor="middle" font-size="21" fill="#5F6368">trajectory + output</text><rect x="1240" y="210" width="424" height="150" rx="20" fill="#34A853"/><text x="1452.0" y="281.0" text-anchor="middle" font-size="29" font-weight="500" fill="#fff">Refined harness</text><text x="1452.0" y="315.0" text-anchor="middle" font-size="21" fill="rgba(255,255,255,.88)">merge · revise · adopt · reject</text><path d="M250,285 H285 Q295,285 295,275 V213 Q295,203 305,203 H332" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M285,285 Q295,285 295,295 V357 Q295,367 305,367 H332" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M700,203 H782" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M700,367 H782" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M1150,203 H1180 Q1195,203 1195,218 V262 Q1195,270 1205,270 H1232" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M1150,367 H1180 Q1195,367 1195,352 V310 Q1195,300 1205,300 H1232" fill="none" stroke="#5F6368" stroke-width="2.5" marker-end="url(#ah)"/><path d="M125,348 V488 Q125,500 137,500 H1440 Q1452,500 1452,488 V368" fill="none" stroke="#80868B" stroke-width="2.5" stroke-dasharray="9 9" marker-end="url(#ah)"/><text x="790" y="540" text-anchor="middle" font-size="22" fill="#5F6368">The reference run is part of the comparison</text></svg>
   <p class="statement r">No answer key needed. The evidence is how the runs behaved differently.</p>
   <aside class="notes">
-    <p>Here's one step. <span class="cue">[→ diagram]</span></p>
-    <p>Start with a <b>reference run</b>: the task, the current harness.</p>
-    <p><b>Propose.</b> A harness editor, which is another agent, writes two kinds of edits. An <b>invariant</b> edit is a general fix that should help anywhere. A <b>domain</b> edit is specific to this kind of task.</p>
-    <p><b>Probe.</b> Run the same task again with each edited harness. Same model. Now you have three runs of one task.</p>
-    <p><b>Compose.</b> Compare how those runs behaved against each other, not against an answer key. Then merge, revise, adopt or reject.</p>
-    <p><span class="cue">[→]</span> That's the trick: <b>the evidence is the difference between runs.</b></p>
+    <p>Let's zoom into one step. This is the most important slide, so I'll go slowly. <span class="cue">[→ diagram]</span></p>
+    <p>It starts with a <b>reference run</b>: the task, with today's harness.</p>
+    <p><b>One, propose.</b> A second agent, the editor, reads that run and writes two edits. One is general. The paper calls it an <b>invariant</b> edit: a rule that should help on any task, like "check your numbers before you finish". The other is a <b>domain</b> edit, for this kind of task only, like "in ledgers, watch out for refunds".</p>
+    <p><b>Two, probe.</b> Run the same task again with each edit. Same model, nothing else changes. Now you have three runs of the same task.</p>
+    <p><b>Three, compose.</b> The editor compares how those runs behaved, then merges, fixes, keeps or drops the edits.</p>
+    <p><span class="cue">[→]</span> And here's the trick: there's no answer key anywhere. <b>The evidence is the difference between the runs.</b></p>
   </aside>
 </section>
 
 <!-- 8 · real example -->
-<section class="slide" data-chap="An example" data-t="8:00">
+<section class="slide" data-chap="An example" data-t="8:10">
   <h2>What an edit looks like</h2>
   <p class="sub">One task from the paper’s JobBench case study · Gemini 3.5 Flash with OpenCode</p>
   <div class="ex mid">
@@ -182,16 +208,16 @@
     </div>
   </div>
   <aside class="notes">
-    <p>What does an edit actually look like? This is one task from the paper's JobBench case study. JobBench is professional office work.</p>
-    <p><span class="cue">[→]</span> The <b>invariant</b> edit is a process guardrail: list every input, trace every number to its source, then run a script that re-opens the files it produced and checks them.</p>
-    <p><span class="cue">[→]</span> The <b>domain</b> edit is a reconciliation skill for schedule, venue, labor and budget files, plus guidance on number formats.</p>
-    <p><span class="cue">[→]</span> The composer kept all four edits. Score: <b>43.1 to 77.8</b>, with the same frozen model.</p>
-    <p>That's one task, not an average. The averages come in a minute.</p>
+    <p>What does an edit actually look like? One task from the paper, from JobBench, which is professional office work, run with Gemini 3.5 Flash.</p>
+    <p><span class="cue">[→]</span> The general edit is a process rule: list every input, trace every number to its source, then run a script that checks the files you made.</p>
+    <p><span class="cue">[→]</span> The task-specific edit is a skill for reconciling schedule, venue, labour and budget files.</p>
+    <p><span class="cue">[→]</span> The score went from <b>43 to 78</b>. Same frozen model. The only thing that changed was text in files.</p>
+    <p>That's one task, not an average. The averages are coming.</p>
   </aside>
 </section>
 
 <!-- 9 · demo -->
-<section class="slide" data-chap="Demo" data-t="10:20">
+<section class="slide" data-chap="Demo" data-t="10:30">
   <h2>Demo: one step on a toy ledger</h2>
   <div class="demo">
     <div class="term"><div class="tb"><i></i><i></i><i></i><span>harness2-demo</span></div>
@@ -209,19 +235,19 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Let me show the loop for real. This is <b>harness2-demo</b> from the repo, recorded on my laptop this week. Same folder you just saw. It needs no API keys: the editor is <b>scripted</b>, but the runs, files and library are the real pipeline.</p>
-    <p><span class="cue">[→ beat 1]</span> Two small ledger tasks, one Propose–Probe–Compose step each, k = 1.</p>
-    <p><span class="cue">[→ beat 2]</span> The ledger: 100.25, minus 20.10, plus 5. The right answer is <b>85.15</b>. The base harness says <b>105.25</b> because its script quietly drops negative numbers. That's a harness bug, not a model bug.</p>
-    <p><span class="cue">[→ beat 3]</span> Propose: the edit removes <b>"if amount &gt; 0"</b>. A file changed, not a weight.</p>
-    <p><span class="cue">[→ beat 4]</span> Probe and compose: base 105.25, both candidates 85.15, and the final adopts the fix.</p>
-    <p><span class="cue">[→ beat 5]</span> Reflect: a lesson with a cue goes into the library. The second task starts with <b>one entry already there</b>. That's Level 2.</p>
-    <p><span class="cue">[→ beat 6]</span> Cost: <b>8 executions for 2 tasks</b>. Remember that number.</p>
+    <p>Let me show you the loop for real. This is <b>harness2-demo</b> from the repo, recorded on my laptop this week. It needs no API keys: the editor is <b>scripted</b>, but the runs, the files and the library are the real pipeline.</p>
+    <p><span class="cue">[→ beat 1]</span> Two small ledger tasks, one step each.</p>
+    <p><span class="cue">[→ beat 2]</span> The ledger is 100.25, minus a 20.10 refund, plus 5. The right total is <b>85.15</b>. But the base harness says <b>105.25</b>. Why? Its script quietly skips negative numbers. That's a harness bug, not a model bug.</p>
+    <p><span class="cue">[→ beat 3]</span> Propose: the edit deletes one condition, <b>"if amount &gt; 0"</b>. A file changed. Not a weight.</p>
+    <p><span class="cue">[→ beat 4]</span> Probe and compose: the base still says 105.25, both edited runs say 85.15, so the final harness keeps the fix.</p>
+    <p><span class="cue">[→ beat 5]</span> Reflect: it writes a lesson into its library, and the second task starts with that lesson already there. That's Level 2, live.</p>
+    <p><span class="cue">[→ beat 6]</span> And the cost: <b>8 runs for 2 tasks</b>. Remember that number. It comes back.</p>
     <p style="color:#80868B;font-size:19px">→ plays the next beat (or skips to its end). R replays a beat. After beat 6, → goes to the next slide.</p>
   </aside>
 </section>
 
 <!-- 10 · results -->
-<section class="slide" data-chap="Results" data-t="11:25">
+<section class="slide" data-chap="Results" data-t="11:35">
   <h2>One step improves all three benchmarks</h2>
   <div class="chart mid">
     <div class="grp r"><div class="gl"><b>WorkBuddy-Bench</b><span>Office, web and code · GLM-5, an open model</span></div>
@@ -237,17 +263,17 @@
   <p class="statement r" style="font-size:34px">More budget helps: at k = 5, Gemini 3.5 Flash’s gain grows from +5.1 to +8.4 on WorkBuddy-Bench and from +4.5 to +7.5 on JobBench.</p>
   <p class="src">The authors’ numbers (arXiv 2610.14224, Tables 1–2), OpenCode executor, scale 0–100. LLM judges grade all three benchmarks.</p>
   <aside class="notes">
-    <p>The averages, all with <b>one step</b>. Grey is the base harness, blue is after one Harness² step.</p>
-    <p><span class="cue">[→]</span> <b>WorkBuddy-Bench</b>, which covers office, web and code tasks: GLM-5 goes from 64.2 to 75.7. Plus 11.5.</p>
+    <p>Does it work beyond a toy? These are the paper's averages, after just <b>one step</b>. Grey is the starting harness, blue is after one Harness² step.</p>
+    <p><span class="cue">[→]</span> <b>WorkBuddy-Bench</b>, office, web and code tasks: GLM-5 goes from 64 to 76. Plus 11.5.</p>
     <p><span class="cue">[→]</span> <b>JobBench</b>: Gemini 3.5 Flash goes from 31.5 to 36.</p>
-    <p><span class="cue">[→]</span> <b>LAB</b>, legal work: the partial pass rate goes from 59.6 to 71.4 percent.</p>
-    <p><span class="cue">[→]</span> A bigger budget helps. At k = 5, Gemini's gain grows from 5.1 to 8.4 on WorkBuddy and from 4.5 to 7.5 on JobBench. It also beat ReasoningBank, Harness Scaling and Meta-Harness on the same setup.</p>
-    <p>These are the authors' numbers, graded by LLM judges. And notice who gained most: <b>GLM-5, an open-weights model</b>, on two of the three. Which brings me to how you'd run this yourself.</p>
+    <p><span class="cue">[→]</span> <b>LAB</b>, legal work: from 60 to 71 percent.</p>
+    <p><span class="cue">[→]</span> And more steps help: with five, Gemini's gains grow from 5 to 8 points on WorkBuddy, and from 4.5 to 7.5 on JobBench.</p>
+    <p>These are the authors' numbers, graded by AI judges. But notice who gained most: <b>GLM-5, an open-weights model</b>. Which brings me to how you'd run this yourself.</p>
   </aside>
 </section>
 
 <!-- 11 · open models -->
-<section class="slide" data-chap="Open models" data-t="12:20">
+<section class="slide" data-chap="Open models" data-t="12:30">
   <h2>Run it on open models</h2>
   <p class="sub">Every role in the loop is a model ID you choose. Here’s my setup on Nebius Token Factory.</p>
   <div class="omodel mid">
@@ -271,17 +297,17 @@ HARNESS2_JUDGE_API_KEY=…    <span class="cm"># the same key</span></pre>
   </div>
   <p class="src">Settings from the repo’s docs/SETUP.md; the executor and editor take any OpenCode provider/model. Set up and run end to end on JobBench and LAB, 16–17 Dec 2026.</p>
   <aside class="notes">
-    <p>So how do you run this yourself? Remember who gained most: an open-weights model. You don't need a closed frontier model for this loop.</p>
-    <p>Every role in Harness² is just a model ID. <span class="cue">[→]</span> The <b>executor</b> does the task inside the harness.</p>
-    <p><span class="cue">[→]</span> The <b>editor</b> proposes the invariant and domain edits and composes the result. That's the model that improves your harness.</p>
-    <p><span class="cue">[→]</span> The <b>judge</b> only grades benchmark runs. On your own tasks you read the transcripts yourself.</p>
-    <p><span class="cue">[→]</span> I set all three up on <b>Nebius Token Factory</b>: GLM-5.3 does the work and edits the harness, Kimi K3.1 Pro judges. That's the whole config: a few lines of .env.</p>
-    <p><span class="cue">[→]</span> <b>One API key</b>, and it's OpenAI-compatible, so the small kit I'll show you in a few minutes runs on the same key.</p>
+    <p>So how do you run it? Every role in this loop is just a model ID you choose.</p>
+    <p><span class="cue">[→]</span> The <b>executor</b> does the task, inside the harness.</p>
+    <p><span class="cue">[→]</span> The <b>editor</b> proposes the edits and combines them. That's the model that improves your harness.</p>
+    <p><span class="cue">[→]</span> The <b>judge</b> only grades benchmark runs. On your own tasks, you read the results yourself.</p>
+    <p><span class="cue">[→]</span> I set all three up on open models on <b>Nebius Token Factory</b>. GLM-5.3 does the work and edits the harness, Kimi K3.1 Pro judges. That's the whole setup: a few lines in a .env file.</p>
+    <p><span class="cue">[→]</span> <b>One API key</b> for all three. And it's OpenAI-compatible, so the small kit I'll show you later runs on the same key.</p>
   </aside>
 </section>
 
 <!-- 12 · cost -->
-<section class="slide" data-chap="The cost" data-t="13:10">
+<section class="slide" data-chap="The cost" data-t="13:20">
   <h2>The catch: each step runs your task 4 times</h2>
   <p class="sub">Plus 3 editor jobs. Run k steps and you pay for all of it k times.</p>
   <div class="lanes mid r">
@@ -305,16 +331,16 @@ HARNESS2_JUDGE_API_KEY=…    <span class="cm"># the same key</span></pre>
   </div>
   <p class="src">Counts from the code (harness2/core/ledger.py). k is the paper's budget: how many steps you run.</p>
   <aside class="notes">
-    <p>Now the bill. The paper doesn't give dollar figures, so I read the code.</p>
-    <p><span class="cue">[→ timeline]</span> Here's one step, in order. Your agent runs the task once with today's harness. The editor writes two edits: a general rule, and one for this kind of task. The agent runs the task again with each edit. The editor combines what helped. Then the agent runs it one last time with the new harness.</p>
-    <p>So every step is <b>four task runs and three editor jobs</b>. Run k steps and you pay that k times. The demo was two tasks at one step: that's the 8 runs you saw.</p>
-    <p><span class="cue">[→]</span> The editor matters most. The paper used Claude Opus 4.8. If you don't set one, Harness² reuses your agent's model, so choose it on purpose.</p>
-    <p><span class="cue">[→]</span> And there's no spend cap yet. Do a dry run first, then start with one task.</p>
+    <p>Now the catch: the bill. The paper gives no dollar figures, so I read the code.</p>
+    <p><span class="cue">[→ timeline]</span> One step, in order. Your agent runs the task. The editor writes two edits. Your agent tries each edit on the same task. The editor combines what helped. Then one last run with the new harness.</p>
+    <p>So every step is <b>four task runs and three editor jobs</b>, times the number of steps. That's the demo's 8 runs for 2 tasks.</p>
+    <p><span class="cue">[→]</span> Pick the editor on purpose. The paper used Claude Opus 4.8. If you don't set one, it reuses your agent's model.</p>
+    <p><span class="cue">[→]</span> And there's no spending limit yet. Do a dry run first, then start with one task.</p>
   </aside>
 </section>
 
 <!-- 13 · rough edges -->
-<section class="slide" data-chap="Rough edges" data-t="14:30">
+<section class="slide" data-chap="Rough edges" data-t="14:40">
   <h2>Where v0.1.0 still falls short</h2>
   <div class="edges four mid">
     <div class="r"><h3>It can keep the worse run</h3><p>Probes are signals, not proof. One pick took a 55-point output over a 95.</p><small>Paper, section 2.2 and appendix E.6</small></div>
@@ -323,16 +349,16 @@ HARNESS2_JUDGE_API_KEY=…    <span class="cm"># the same key</span></pre>
     <div class="r"><h3>Not production-ready</h3><p>Three benchmarks, two executors, and your own tasks need an adapter. Shipping the result is up to you.</p><small>Issues #5, #64 and #149</small></div>
   </div>
   <aside class="notes">
-    <p>The abstract promised the honest part. Four things, from the paper and the issue tracker.</p>
-    <p><span class="cue">[→]</span> <b>It can keep the worse run.</b> The authors say probes <i>inform</i> composition, they don't verify correctness. Their own failure analysis shows a 55-point output picked over a 95.</p>
-    <p><span class="cue">[→]</span> <b>Little room, no gain.</b> Someone re-ran it on 80 task pairs where the base already scored 0.89. Tokens went down, the score didn't move. You need headroom.</p>
-    <p><span class="cue">[→]</span> <b>It can trim your rules.</b> Guardrails are just another editable file, and you can't pin your own yet. Executors have open network access, and key scrubbing is a blocklist: when I set it up, my provider's key wasn't on that list, so the agent could read it. Use a key you can rotate.</p>
-    <p><span class="cue">[→]</span> <b>Not production-ready.</b> Three benchmarks, OpenCode and Codex only, and your own tasks need an adapter. Treat it as a <b>method</b>, not a product. Which brings me to what you can do on Monday.</p>
+    <p>Now the honest part. Version 0.1.0 has real limits, from the paper itself and from the issue tracker.</p>
+    <p><span class="cue">[→]</span> <b>One: it can keep the worse run.</b> The probes inform the choice, they don't prove it. In the authors' own failure analysis, it picked an answer that scored 55 over one that scored 95.</p>
+    <p><span class="cue">[→]</span> <b>Two: no room, no gain.</b> Someone re-ran it on 80 tasks that already scored 0.89. It used fewer tokens, but the score didn't move.</p>
+    <p><span class="cue">[→]</span> <b>Three: it can trim your rules.</b> Guardrails are just another file it's allowed to edit, and you can't lock them yet. The agent also has open network access, and when I set it up, my provider's API key wasn't on the list it hides. So use a key you can rotate.</p>
+    <p><span class="cue">[→]</span> <b>Four: it's not production-ready.</b> Three benchmarks, two agents, and your own tasks need an adapter. So treat it as a <b>method</b>, not a product. A method you can use on Monday.</p>
   </aside>
 </section>
 
 <!-- 14 · by hand -->
-<section class="slide" data-chap="By hand" data-t="15:25">
+<section class="slide" data-chap="By hand" data-t="15:35">
   <h2>Do it by hand with the agent you use</h2>
   <div class="flow mid">
     <div class="r"><span class="ico blue"><svg><use href="#i-commit"/></svg></span><h3>Version it</h3><p>AGENTS.md, GEMINI.md, skills and scripts live in git.</p><code>git</code></div>
@@ -344,17 +370,17 @@ HARNESS2_JUDGE_API_KEY=…    <span class="cm"># the same key</span></pre>
   <p class="statement r">That’s propose, probe and compose by hand. The kit can hand the proposing and judging to open models.</p>
   <aside class="notes">
     <p>You don't need Harness² to use the idea. Here's the same loop by hand, with the agent you already use: Gemini CLI, Claude Code, Codex, OpenCode.</p>
-    <p><span class="cue">[→]</span> <b>Version it.</b> Your AGENTS.md, GEMINI.md, skills and scripts go in git, like code.</p>
-    <p><span class="cue">[→]</span> <b>Keep a task set.</b> Ten to twenty real tasks your agent got wrong, and what good looks like for each.</p>
-    <p><span class="cue">[→]</span> <b>Change one thing, run both.</b> Same task, old harness against new, three runs each because agents are noisy. Read both transcripts, not just the final answer.</p>
-    <p><span class="cue">[→]</span> <b>Write the lesson.</b> Steal Harness²'s format: the cue, the lesson, the evidence. Put it where the next run reads it.</p>
-    <p><span class="cue">[→]</span> <b>Pin your rules.</b> Safety and policy rules go where no agent can edit them.</p>
-    <p><span class="cue">[→]</span> That's propose, probe, compose, by hand. I made a small kit for the boring parts: a script that runs both versions and saves both transcripts, plus templates. And two more scripts that hand the proposing and the judging to open models. Here's that running.</p>
+    <p><span class="cue">[→]</span> <b>Version it.</b> Your AGENTS.md, skills and scripts go in git, like code.</p>
+    <p><span class="cue">[→]</span> <b>Keep a task set.</b> Ten to twenty real tasks your agent got wrong.</p>
+    <p><span class="cue">[→]</span> <b>Change one thing, run both.</b> Old against new, three runs each, because agents are noisy. Read the transcripts.</p>
+    <p><span class="cue">[→]</span> <b>Write the lesson</b>, with the evidence, where the next run will read it.</p>
+    <p><span class="cue">[→]</span> <b>Pin your rules.</b> Safety rules go where no agent can edit them.</p>
+    <p><span class="cue">[→]</span> I made a small kit for the boring parts, and it can hand the proposing and judging to open models. Here it is.</p>
   </aside>
 </section>
 
 <!-- 15 · the kit on open models -->
-<section class="slide" data-chap="The kit" data-t="16:35">
+<section class="slide" data-chap="The kit" data-t="16:45">
   <h2>An open model improved the harness: 0/3 → 2/3</h2>
   <p class="sub">The kit’s ledger example · agent GLM-5.3-Flash, editor GLM-5.3, judge Kimi K3.1 Pro · 3 runs a side</p>
   <div class="kloop">
@@ -385,11 +411,11 @@ HARNESS2_JUDGE_API_KEY=…    <span class="cm"># the same key</span></pre>
   </div>
   <p class="src">The domain edit, about filters that drop negative amounts, went 3/3. Agent cost from opencode stats, the rest at list prices. One small example, not proof that the edits generalize.</p>
   <aside class="notes">
-    <p>Here's the kit's own example, end to end. A ledger with a refund in it, and a script that quietly drops negative amounts. Every model call goes to <b>open models on Nebius Token Factory</b>.</p>
-    <p><span class="cue">[→]</span> <b>Base runs.</b> Three runs of a small, fast model, GLM-5.3-Flash, through OpenCode. One of three got it right. The other two trusted the script and wrote 105.25. (With the full GLM-5.3, the base already passes two of three: less room to improve.)</p>
-    <p><span class="cue">[→]</span> <b>Propose.</b> propose.py hands the three transcripts to GLM-5.3. Like Harness², it writes two edits. The invariant one: "a script that runs cleanly can still be wrong, check its number a second way." The domain one is about filters that drop negative amounts. Each goes on its own git branch.</p>
-    <p><span class="cue">[→]</span> <b>Probe and judge.</b> ab.sh again, base against the new branch, three runs each. Kimi K3.1 Pro grades every run against the rubric without knowing which harness made it. Two of three, against zero of three. The domain edit went three of three, but it nearly names the bug, so the invariant edit is the one I'd keep, marked "revisit".</p>
-    <p><span class="cue">[→]</span> So an open model read the failures and wrote the rule my harness was missing: <b>zero of three to two of three</b>, in the same runs. The whole loop took <b>seven minutes and 38 cents</b>, fifteen agent runs and eighteen model calls on one Nebius Token Factory API key. Cheap enough to run every time you change your AGENTS.md.</p>
+    <p>This is the kit's own example: the same ledger, with the refund the script quietly drops. Every model call goes to open models on <b>Nebius</b>.</p>
+    <p><span class="cue">[→]</span> <b>Base runs.</b> A small, fast model, GLM-5.3-Flash, did the task three times. Only one got it right. The other two trusted the script and wrote 105.25.</p>
+    <p><span class="cue">[→]</span> <b>Propose.</b> The kit gave those transcripts to GLM-5.3, and it wrote this rule: "A script that runs cleanly can still be wrong. Check its number a second way."</p>
+    <p><span class="cue">[→]</span> <b>Probe.</b> Old harness and new, side by side, three runs each. Kimi K3.1 Pro graded every run without knowing which harness made it. New rule: <b>two out of three</b>. Old harness, in that same batch: <b>zero</b>.</p>
+    <p><span class="cue">[→]</span> So an open model read the failures and wrote the rule my harness was missing. The whole loop: <b>seven minutes, 38 cents</b>, one Nebius API key. Cheap enough to run every time you change your AGENTS.md.</p>
   </aside>
 </section>
 
@@ -416,10 +442,10 @@ harness2 --bench jb --k 1 --only-domains technical_writers \
   <p class="src">Every command, the scripts and the templates are in the kit: github.com/Arindam200/harness-kit</p>
   <aside class="notes">
     <p>So, homework. Three sizes.</p>
-    <p><span class="cue">[→]</span> <b>Tonight, ten minutes.</b> Run the keyless demo you just saw. Four commands, no API keys. Then put your AGENTS.md or GEMINI.md in git.</p>
-    <p><span class="cue">[→]</span> <b>This week, one hour.</b> Save ten tasks your agent got wrong. Run them on your own agent, Gemini CLI or whatever you use, let an open model propose a change, run both versions three times, read both transcripts, write the lesson. Or skip propose.py and make the change yourself.</p>
-    <p><span class="cue">[→]</span> <b>This month.</b> Run Harness² itself on one real task, on an open model, with the .env from earlier. And if you want to give back: the spend cap, local tasks and more agents are all open issues.</p>
-    <p>Everything on this slide is in the kit. And if you need credits for the API calls, that's next.</p>
+    <p><span class="cue">[→]</span> <b>Tonight, ten minutes.</b> Run the demo you just saw: four commands, no API keys. Then put your AGENTS.md or GEMINI.md in git.</p>
+    <p><span class="cue">[→]</span> <b>This week, one hour.</b> Save ten tasks your agent got wrong. Run them through the kit with your own agent. Let an open model propose one change, run both versions three times, read both transcripts, write the lesson. Or skip the proposing and make the change yourself.</p>
+    <p><span class="cue">[→]</span> <b>This month.</b> Run Harness² itself on one real task, on an open model, with the .env file I showed you. And if you want to give back, the spending limit, local tasks and more agents are all open issues.</p>
+    <p>Everything on this slide is in the kit. And if you're worried about paying for the API calls...</p>
   </aside>
 </section>
 
@@ -439,10 +465,10 @@ harness2 --bench jb --k 1 --only-domains technical_writers \
   </div>
   <div class="partners r"><p>Plus a free Agentic AI course, a $1 certification, and Discord office hours with Nebius engineers. Partners include:</p><img src="/slides/harness2/assets/nebius-partners.png" alt="Partner logos: NVIDIA, LangChain, Toloka, Tavily, Cognition, Composio, Hugging Face, MiniMax, OpenHands, Prime Intellect, Reflection, Qwen"></div>
   <aside class="notes">
-    <p>One more thing before questions. If you want to try all of this tonight without paying: Nebius has an <b>AI Builder Program</b>. It's free to join, and students are welcome.</p>
-    <p><span class="cue">[→]</span> You get <b>$25 of Token Factory credit</b>: the same open models and the same one-key setup you just saw. The kit's whole loop cost 38 cents, so that's about 65 runs. Plus $25 of AI Cloud credit for GPUs, $25 of Tavily for web search and $50 of Toloka for evaluation.</p>
-    <p><span class="cue">[→]</span> There's also a free hands-on Agentic AI course, a one-dollar certification, and a Discord with office hours.</p>
-    <p><span class="cue">[→]</span> Scan the QR: sign up, verify your email, claim your credits. It stays on the last slide too.</p>
+    <p>...Nebius has you covered. The <b>Nebius AI Builder Program</b> is free to join, and students are welcome.</p>
+    <p><span class="cue">[→]</span> You get <b>$25 of Token Factory credit</b>: the same open models and the same one-key setup. The kit's loop cost 38 cents, so that's about 65 runs. Plus credits for GPUs, web search and evaluation.</p>
+    <p><span class="cue">[→]</span> Scan this: sign up, verify your email, claim your credits.</p>
+    <p><span class="cue">[→]</span> There's also a free agentic AI course, a one-dollar certification, and office hours on Discord. The QR stays up on the last slide.</p>
     <p style="color:#80868B;font-size:19px">From dev.nebius.com/builders, read 17 Dec 2026. Partner offers are subject to eligibility and partner terms. The QR carries utm_campaign=devfest-nepal.</p>
   </aside>
 </section>
@@ -468,8 +494,7 @@ harness2 --bench jb --k 1 --only-domains technical_writers \
   </div>
   <aside class="notes">
     <p><b>Thank you, Kathmandu!</b></p>
-    <p>Two QR codes. The first opens the kit: the homework, ab.sh, propose.py, judge.py and the templates, with links to Harness² and the paper. The second is the Nebius Builder Program, for the free credits. The kit runs on open models on Nebius Token Factory by default.</p>
-    <p>I'm @Arindam_1729 everywhere. Find me after this if you want to talk agents.</p>
+    <p>Two QR codes. The left one is the kit, with everything from today. The right one is the free credits. I'm @Arindam_1729 everywhere. Find me after this if you want to talk agents.</p>
     <p>Questions?</p>
     <p style="color:#80868B;font-size:19px">Likely questions: (1) Does it work with Claude Code or Gemini CLI? Not yet. Only OpenCode and Codex; issue #64 asks for more. (2) Cost? Each step is 4 task runs plus 3 editor jobs, times k steps, and no $ cap yet. (3) Production? Run it offline on failed tasks, review the diff, ship the harness (#149). (4) Weaker vs stronger models? GLM-5 gained +11.5 on WorkBuddy, Gemini 3.5 Flash +5.1. (5) Other models for propose and judge? Any OpenAI-compatible endpoint: set KIT_BASE_URL, KIT_API_KEY, PROPOSE_MODEL, JUDGE_MODEL. (6) Did you run Harness² yourself? Yes, this week on Nebius with GLM-5.3, on JobBench and LAB tasks. My single k = 1 steps haven't beaten their base yet, which is the paper's own warning that one step can keep the worse run. I'll share numbers once I've run more. (7) Is the Builder Program really free? Yes, free to join; partner offers have their own terms.</p>
   </aside>
