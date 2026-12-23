@@ -23,7 +23,7 @@ interface Event {
 const events: Event[] = [
   {
     id: "event-devfest-nepal-2026",
-    banner: "/devfest-nepal-2026.jpg",
+    banner: "/devfest-nepal-2026-speaker.jpg",
     title: "DevFest Nepal 2026",
     talkTitle:
       "Fix the Harness, Not the Model: Self-Improving Agents with Harness²",
@@ -31,8 +31,20 @@ const events: Event[] = [
       "Why the harness around a model (its prompts, tools, memory and skills) matters as much as the model, and how Harness² from Google Cloud AI Research improves it on its own with propose, probe and compose. With a demo and a take-home kit that runs the same loop on open models.",
     place: "Kathmandu, Nepal",
     date: "19th December, 2026",
-    link: "https://github.com/Arindam200/harness-kit",
+    link: "https://gdg.community.dev/events/details/google-gdg-kathmandu-presents-devfest-nepal-2026/",
     slides: "/slides/harness2",
+  },
+  {
+    id: "event-agentic-cloudverse-2026",
+    banner: "/agentic-cloudverse-2026.jpg",
+    title: "Agentic CloudVerse: AAIF Kolkata x Cloud Native Kolkata",
+    talkTitle: "MCP Events: Teaching Your AI Agents to Listen",
+    talkDescription:
+      "How MCP Events lets a server tell your agent when something happens, instead of the agent having to keep asking: why the old notifications fall short, how poll, push and webhook delivery work, and where it stands today.",
+    place: "Kolkata, India",
+    date: "13th December, 2026",
+    link: "https://luma.com/hwu3bejf",
+    slides: "/slides/mcp-events",
   },
   {
     id: "event-gdg-kolkata-2026",
