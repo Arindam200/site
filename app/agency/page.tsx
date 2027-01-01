@@ -90,9 +90,7 @@ export default function page() {
           Read detailed outcomes for LiteLLM, Memori, Permit.io, Webcrumbs, and
           more in the{" "}
           <a
-            href={withUtmSource(
-              "https://docs.studio1hq.com/case-studies/overview",
-            )}
+            href={withUtmSource("https://www.studio1hq.com/case-studies")}
             target="_blank"
             rel="noopener noreferrer"
             className="underline"
